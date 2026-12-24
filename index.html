@@ -5,421 +5,391 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>To my friend Pan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
- --cream:#f7f1e8;--paper:#fdfaf4;--ink:#6b5a52;--pink:#e8a7b8;--pink-deep:#d98aa3;
- --lilac:#c9b3d9;--sage:#a8bfa5;--gold:#d9b98a;
- --ease:cubic-bezier(.22,1,.36,1);
-}
-html,body{height:100%;overflow:hidden}
-body{
- font-family:"Cormorant Garamond","Songti SC","STSong",serif;color:var(--ink);
- background:
-  radial-gradient(120% 90% at 50% 0%,#fdf6ec 0%,#f6e9dd 45%,#ecd9d2 100%);
-}
+:root{--ink:#6f5a52;--pink:#e3a3b6;--ease:cubic-bezier(.22,1,.36,1)}
+html,body{height:100%}
+body{font-family:"Cormorant Garamond","Songti SC","STSong",serif;color:var(--ink);overflow:hidden;background:#f3e7da}
 .script{font-family:"Great Vibes","Snell Roundhand","Apple Chancery","Segoe Script",cursive;font-weight:400}
-
-/* ---------- ambient glow / grain ---------- */
-.glow{position:fixed;inset:0;pointer-events:none;z-index:1;
- background:radial-gradient(60% 45% at 50% 38%,rgba(255,236,214,.85),transparent 70%),
-            radial-gradient(40% 30% at 18% 85%,rgba(232,167,184,.28),transparent 70%),
-            radial-gradient(40% 30% at 84% 80%,rgba(201,179,217,.30),transparent 70%);}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.05;
+img{user-select:none;-webkit-user-drag:none}
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+ radial-gradient(90% 60% at 50% 8%,#fff8ec 0%,transparent 55%),
+ radial-gradient(70% 55% at 8% 88%,rgba(227,163,182,.5),transparent 70%),
+ radial-gradient(70% 55% at 94% 82%,rgba(190,170,220,.45),transparent 70%),
+ linear-gradient(180deg,#fdf3e3 0%,#f7e3d8 42%,#e9d3cf 72%,#dcc7c9 100%)}
+#bg .side{position:absolute;top:-4%;height:112%;width:46%;object-fit:cover;opacity:.5;filter:blur(2px) saturate(1.05);
+ -webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 92%);mask-image:linear-gradient(90deg,#000 30%,transparent 92%);
+ animation:sideDrift 16s ease-in-out infinite alternate}
+#bg .side.l{left:-8%}
+#bg .side.r{right:-8%;transform:scaleX(-1);animation-delay:-8s}
+@keyframes sideDrift{from{translate:0 -1.2%}to{translate:0 1.6%}}
+#rays{position:absolute;left:50%;top:-32vmax;width:110vmax;height:110vmax;margin-left:-55vmax;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0 12deg,rgba(255,240,205,.34) 18deg,transparent 30deg,transparent 52deg,rgba(255,240,205,.26) 60deg,transparent 74deg,transparent 104deg,rgba(255,226,235,.3) 112deg,transparent 128deg,transparent 170deg,rgba(255,240,205,.24) 180deg,transparent 196deg,transparent 238deg,rgba(255,226,235,.26) 248deg,transparent 264deg,transparent 306deg,rgba(255,240,205,.3) 316deg,transparent 332deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 62%);mask-image:radial-gradient(circle,#000 0%,transparent 62%);
+ animation:rays 70s linear infinite;mix-blend-mode:screen}
+@keyframes rays{to{transform:rotate(360deg)}}
+#sun{position:absolute;left:50%;top:6%;width:56vmin;height:56vmin;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(255,250,230,.95),rgba(255,236,200,.45) 42%,transparent 70%);
+ animation:sunPulse 6s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{scale:1;opacity:.9}50%{scale:1.09;opacity:1}}
+#particles{position:fixed;inset:0;z-index:5;pointer-events:none}
+#vignette{position:fixed;inset:0;z-index:6;pointer-events:none;
+ background:radial-gradient(115% 90% at 50% 45%,transparent 55%,rgba(120,85,80,.22) 100%)}
+#grain{position:fixed;inset:-60%;z-index:70;pointer-events:none;opacity:.045;
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
- animation:grain 8s steps(10) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}}
-.petal{position:fixed;top:-4vh;z-index:2;pointer-events:none;border-radius:80% 0 80% 0;
- background:linear-gradient(135deg,rgba(255,214,226,.95),rgba(232,167,184,.55));
- filter:blur(.4px);animation:fall linear infinite}
-@keyframes fall{0%{transform:translate3d(0,-4vh,0) rotate(0)}100%{transform:translate3d(var(--drift),108vh,0) rotate(560deg)}}
-
-/* ---------- stage shell ---------- */
-.stage{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
- transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),visibility 1.1s}
-.stage.hidden{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none}
-.hint{margin-top:34px;font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#a68d80;
- animation:breathe 2.8s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
-
-/* ---------- envelope ---------- */
-.env-wrap{perspective:1400px;cursor:pointer;padding:20px}
-.envelope{position:relative;width:min(84vw,420px);aspect-ratio:1.55;
- filter:drop-shadow(0 34px 44px rgba(150,110,95,.34)) drop-shadow(0 6px 12px rgba(150,110,95,.18));
- transition:transform 1.2s var(--ease)}
-.env-wrap:hover .envelope{transform:translateY(-6px) rotate(-.4deg)}
-.env-body{position:absolute;inset:0;border-radius:10px;overflow:hidden;
- background:linear-gradient(160deg,#fdf8ef 0%,#f6ecdc 55%,#efe0cc 100%)}
-.env-body::before,.env-body::after{content:"";position:absolute;inset:0;
- background:linear-gradient(to top right,transparent 49.6%,rgba(190,160,135,.35) 50%,transparent 50.4%)}
-.env-body::after{background:linear-gradient(to top left,transparent 49.6%,rgba(190,160,135,.35) 50%,transparent 50.4%)}
-.env-side{position:absolute;inset:0;background:
- linear-gradient(105deg,rgba(255,255,255,.0) 62%,rgba(214,190,165,.30) 100%),
- linear-gradient(-105deg,rgba(255,255,255,.0) 62%,rgba(214,190,165,.30) 100%)}
-.letter-mini{position:absolute;left:6%;right:6%;top:7%;height:86%;border-radius:6px;z-index:2;
- background:linear-gradient(180deg,#fffdf8,#fbf3e6);
- box-shadow:0 4px 18px rgba(150,110,95,.20);
- transform:translateY(6%);opacity:0;
- transition:transform 1.5s var(--ease) .55s,opacity .6s ease .55s}
-.letter-mini .script{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
- font-size:clamp(26px,7vw,38px);color:#9a6b7c}
-.flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:top center;
- transition:transform 1.4s var(--ease);transform-style:preserve-3d}
-.flap-face{position:absolute;inset:0;backface-visibility:hidden;
- clip-path:polygon(0 0,100% 0,50% 100%);
- background:linear-gradient(180deg,#fbf3e4,#f1e2cd)}
-.flap-lace{position:absolute;left:-2%;right:-2%;top:0;height:104%;
- clip-path:polygon(0 0,100% 0,50% 100%);
- background:
-  radial-gradient(circle at 8px 8px,rgba(255,255,255,.95) 5px,transparent 6px) 0 0/22px 22px,
-  linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.25));
- opacity:.85;mix-blend-mode:screen}
-.bow{position:absolute;left:50%;top:47%;width:118px;z-index:5;transform:translate(-50%,-50%);
- filter:drop-shadow(0 6px 8px rgba(190,120,145,.35));
- transition:all 1s var(--ease)}
-.envelope.open .bow{opacity:0;transform:translate(-50%,-90%) scale(.6) rotate(-14deg)}
-.envelope.open .flap{transform:rotateX(178deg);z-index:1}
-.envelope.open .letter-mini{transform:translateY(-46%);opacity:1;z-index:3}
-.envelope.open{transform:translateY(9%)}
-
-/* ---------- letter ---------- */
-.letter-card{position:relative;width:min(86vw,430px);padding:64px 34px 56px;text-align:center;cursor:pointer;
- background:linear-gradient(175deg,#fffdf8,#faf1e2);
- border-radius:4px;
- box-shadow:0 40px 70px rgba(150,110,95,.30),0 8px 22px rgba(150,110,95,.16),inset 0 0 0 1px rgba(217,185,138,.35)}
-.letter-card::before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,185,138,.45);border-radius:2px;pointer-events:none}
-.letter-card .to{font-size:clamp(44px,12vw,64px);line-height:1.25;color:#96657a;
- background:linear-gradient(120deg,#a96f84,#d98aa3 55%,#96657a);
- -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.letter-card .rule{width:54px;height:1px;margin:26px auto 0;
- background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.letter-card .sub{margin-top:18px;font-size:14px;letter-spacing:.34em;text-indent:.34em;color:#b09484;font-style:italic}
-.enter-btn{margin-top:38px;padding:15px 44px;border:1px solid rgba(217,138,163,.65);border-radius:999px;
- background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(253,240,242,.9));
- color:#a96f84;font-family:inherit;font-size:16px;letter-spacing:.34em;text-indent:.34em;cursor:pointer;
- box-shadow:0 14px 30px rgba(201,130,155,.28),inset 0 1px 0 #fff;
- opacity:0;transform:translateY(16px);pointer-events:none;
- transition:all .9s var(--ease)}
-.enter-btn.show{opacity:1;transform:none;pointer-events:auto}
-.enter-btn:active{transform:scale(.97)}
-.letter-card .hint{margin-top:30px}
-
-/* ---------- garden ---------- */
-#garden{justify-content:flex-start;overflow:hidden;
- background:linear-gradient(180deg,#f9e9e4 0%,#f3dfe0 30%,#e6d5e2 58%,#cfd8c6 100%)}
-.sky{position:absolute;inset:0;
- background:radial-gradient(55% 38% at 50% 16%,rgba(255,246,220,.95),transparent 70%),
-            radial-gradient(30% 22% at 50% 30%,rgba(255,214,226,.55),transparent 70%)}
-.sun{position:absolute;left:50%;top:9%;width:150px;height:150px;transform:translateX(-50%);border-radius:50%;
- background:radial-gradient(circle,#fff8e6 0%,rgba(255,236,200,.75) 42%,transparent 72%);filter:blur(2px)}
-.arch{position:absolute;left:50%;top:12%;width:min(72vw,430px);aspect-ratio:.82;transform:translateX(-50%);
- border-radius:999px 999px 18px 18px;
- background:linear-gradient(180deg,rgba(255,250,238,.92),rgba(250,232,226,.55));
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 30px 80px rgba(190,140,150,.35)}
-/* perspective pathway */
-.path-wrap{position:absolute;left:50%;bottom:-4%;width:min(150vw,900px);height:72%;transform:translateX(-50%);
- perspective:520px;perspective-origin:50% 8%}
-.path{position:absolute;left:50%;bottom:0;width:64%;height:118%;
- transform:translateX(-50%) rotateX(63deg);transform-origin:bottom center;
- background:
-  repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 3px,transparent 3px 92px),
-  repeating-linear-gradient(90deg,rgba(190,160,150,.28) 0 2px,transparent 2px 120px),
-  linear-gradient(180deg,#f3e3d3,#e8d2c2 55%,#dcc0ae);
- clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
- box-shadow:inset 0 0 90px rgba(170,130,115,.45)}
-.grass{position:absolute;bottom:0;width:58%;height:64%;filter:blur(.3px)}
-.grass.l{left:-8%;background:radial-gradient(90% 100% at 0% 100%,rgba(138,168,132,.95),rgba(168,191,165,.55) 55%,transparent 78%)}
-.grass.r{right:-8%;background:radial-gradient(90% 100% at 100% 100%,rgba(138,168,132,.95),rgba(168,191,165,.55) 55%,transparent 78%)}
-/* flower banks (reference photos, soft-masked) */
-.bank{position:absolute;bottom:0;width:52%;height:78%;object-fit:cover;opacity:.92;
- -webkit-mask-image:radial-gradient(95% 92% at 50% 88%,#000 52%,transparent 82%);
- mask-image:radial-gradient(95% 92% at 50% 88%,#000 52%,transparent 82%);
- filter:saturate(1.05) brightness(1.06) contrast(.96)}
-.bank.l{left:-14%}.bank.r{right:-14%;transform:scaleX(-1)}
-.bank.back{height:52%;width:44%;opacity:.75;filter:blur(1.6px) saturate(1.05) brightness(1.1)}
-.bank.back.l{left:-6%;bottom:30%}.bank.back.r{right:-6%;bottom:30%}
-.vignette{position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(115% 90% at 50% 42%,transparent 55%,rgba(120,85,95,.30) 100%)}
-.rays{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.5;
- background:conic-gradient(from 180deg at 50% -10%,transparent 42%,rgba(255,240,205,.55) 48%,transparent 54%,rgba(255,240,205,.4) 60%,transparent 66%)}
-/* twine + polaroids */
-.rope-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.polaroid{position:absolute;width:var(--w);padding:6% 6% 20%;background:#fffdf8;border-radius:3px;
- box-shadow:0 22px 38px rgba(110,75,85,.34),0 4px 10px rgba(110,75,85,.18);
- transform-origin:50% -14px;animation:sway var(--t) ease-in-out infinite alternate}
-.polaroid img{width:100%;aspect-ratio:.82;object-fit:cover;display:block;border-radius:2px}
-.polaroid::before{content:"";position:absolute;left:50%;top:-13px;width:15px;height:26px;transform:translateX(-50%) rotate(-3deg);
- border-radius:3px;background:linear-gradient(90deg,#c9a06b,#e2c491 45%,#b98d58);
- box-shadow:0 3px 6px rgba(110,80,50,.35),inset 0 0 0 1px rgba(120,85,45,.35)}
-.polaroid::after{content:"";position:absolute;left:50%;top:-4px;width:3px;height:14px;transform:translateX(-50%);
- background:rgba(120,85,45,.55);border-radius:2px}
-@keyframes sway{from{transform:rotate(calc(var(--r) - 1.6deg))}to{transform:rotate(calc(var(--r) + 1.6deg))}}
-.garden-title{position:absolute;left:0;right:0;top:max(4.5vh,env(safe-area-inset-top));text-align:center;z-index:6;
- font-size:clamp(38px,10vw,56px);color:#96657a;text-shadow:0 2px 24px rgba(255,255,255,.9)}
-.cat{position:absolute;right:4%;bottom:3.5%;width:min(30vw,150px);aspect-ratio:1.25;object-fit:cover;border-radius:50%;
- -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);
- mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);
- opacity:.9;filter:brightness(1.12)}
-.bokeh{position:absolute;border-radius:50%;pointer-events:none;filter:blur(6px);
- background:radial-gradient(circle,rgba(255,255,255,.85),transparent 70%);animation:floaty 9s ease-in-out infinite alternate}
-@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-26px)}}
-
-/* ---------- step-by-step walk ---------- */
-#garden{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+ animation:grain 7s steps(10) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2.5%,2%)}50%{transform:translate(2%,-2.5%)}75%{transform:translate(-1.5%,-1.5%)}}
+.stage{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:24px;transition:opacity 1.15s var(--ease),transform 1.15s var(--ease),visibility 1.15s}
+.stage.hidden{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
+.hint{margin-top:38px;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:#9c7f72;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+#envScene{perspective:1500px;cursor:pointer}
+#envFloat{animation:envFloat 5.2s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes envFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-14px) rotate(.5deg)}}
+#envelope{position:relative;width:min(90vw,470px);aspect-ratio:843/569;transform-style:preserve-3d;will-change:transform}
+#envelope .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;pointer-events:none}
+#envBack{filter:brightness(.94) sepia(.12)}
+#envFront{clip-path:polygon(0 34%,50% 66%,100% 34%,100% 100%,0 100%);z-index:4}
+#flap{clip-path:polygon(0 0,100% 0,50% 66%);z-index:5;transform-origin:50% 0%;backface-visibility:hidden;
+ transition:transform 1.25s cubic-bezier(.5,0,.2,1);filter:drop-shadow(0 10px 14px rgba(140,105,95,.25))}
+#flapBack{position:absolute;inset:0;z-index:3;clip-path:polygon(0 0,100% 0,50% 66%);transform-origin:50% 0%;
+ background:linear-gradient(180deg,#f6ead9,#eeddca);opacity:0;transition:transform 1.25s cubic-bezier(.5,0,.2,1),opacity .3s}
+#letterMini{position:absolute;left:7%;top:9%;width:86%;height:82%;z-index:2;object-fit:cover;mix-blend-mode:multiply;
+ border-radius:3px;box-shadow:0 6px 22px rgba(140,105,95,.28);transition:transform 1.5s var(--ease) .55s}
+#seal{position:absolute;left:50%;top:47%;width:34%;aspect-ratio:1;z-index:6;transform:translate(-50%,-50%);
+ border-radius:50%;background:url("img/env-pearl.jpg") center 52%/290% no-repeat;mix-blend-mode:multiply;
+ -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 72%);mask-image:radial-gradient(circle,#000 52%,transparent 72%);
+ transition:transform .9s var(--ease),opacity .9s;animation:sealGlow 3.4s ease-in-out infinite}
+@keyframes sealGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14) drop-shadow(0 0 14px rgba(255,235,205,.95))}}
+#envShine{position:absolute;inset:-4%;z-index:7;pointer-events:none;overflow:hidden;border-radius:8px}
+#envShine::after{content:"";position:absolute;top:-30%;bottom:-30%;width:34%;left:-45%;transform:skewX(-18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 4.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-45%}88%,100%{left:125%}}
+#envShadow{width:min(74vw,380px);height:34px;margin:26px auto 0;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(125,90,80,.42),transparent 70%);filter:blur(6px);
+ animation:shadowPulse 5.2s ease-in-out infinite}
+@keyframes shadowPulse{0%,100%{transform:scaleX(1);opacity:.85}50%{transform:scaleX(.86);opacity:.55}}
+.spark{position:absolute;z-index:8;pointer-events:none;color:#fff3d6;text-shadow:0 0 10px #ffe9bb,0 0 22px #ffd9a0;
+ animation:sparkle 2.6s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(40deg)}}
+#envScene.opening{cursor:default}
+#envScene.opening #seal{transform:translate(-50%,-190%) scale(1.25) rotate(-14deg);opacity:0}
+#envScene.opening #flap{transform:rotateX(-178deg)}
+#envScene.opening #flapBack{opacity:1;transform:rotateX(-178deg)}
+#envScene.opening #letterMini{transform:translateY(-72%) scale(1.04) rotate(-1.2deg)}
+#envScene.opening #envFloat{animation:none}
+.burst{position:fixed;z-index:40;pointer-events:none;border-radius:80% 0 80% 0;
+ background:linear-gradient(135deg,#ffe3ec,#e8a7b8);animation:burstFly 1.25s var(--ease) forwards}
+@keyframes burstFly{to{transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(.35);opacity:0}}
+#letterWrap{position:relative;width:min(90vw,520px);cursor:pointer;perspective:1300px}
+#letterBack{position:absolute;inset:4% -3% -5% 5%;object-fit:cover;width:100%;height:100%;mix-blend-mode:multiply;
+ transform:rotate(3.4deg);opacity:.85;border-radius:4px}
+#letterCard{position:relative;animation:letterFloat 6s ease-in-out infinite;transform-style:preserve-3d;will-change:transform}
+@keyframes letterFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
+#letterCard img.main{width:100%;display:block;mix-blend-mode:multiply;filter:drop-shadow(0 30px 38px rgba(140,105,95,.32))}
+#letterText{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%}
+#letterText .to{font-size:clamp(38px,10.5vw,58px);line-height:1.15;color:#7d5f63;
+ text-shadow:0 1px 0 rgba(255,255,255,.8),0 10px 26px rgba(190,140,150,.35)}
+#letterText .sub{margin-top:14px;font-size:14px;font-style:italic;letter-spacing:.34em;text-indent:.34em;color:#a5877c}
+#bowAccent{position:absolute;right:-4%;top:-9%;width:34%;aspect-ratio:1.2;object-fit:cover;mix-blend-mode:multiply;z-index:3;pointer-events:none;-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 46%,transparent 74%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 46%,transparent 74%);animation:catBob 4.2s ease-in-out infinite}
+#letterCard .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#letterCard .shine::after{content:"";position:absolute;top:-30%;bottom:-30%;width:30%;left:-45%;transform:skewX(-18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 5.4s ease-in-out infinite}
+#enterBtn{margin-top:40px;padding:15px 46px 15px 52px;border:1px solid rgba(255,255,255,.85);border-radius:999px;cursor:pointer;
+ font-family:inherit;font-size:16px;letter-spacing:.42em;color:#7d5f63;
+ background:linear-gradient(135deg,rgba(255,252,246,.88),rgba(250,230,226,.72));
+ box-shadow:0 16px 36px rgba(160,115,110,.32),inset 0 1px 0 #fff;backdrop-filter:blur(8px);
+ opacity:0;transform:translateY(18px) scale(.94);pointer-events:none;transition:all .9s var(--ease)}
+#enterBtn.show{opacity:1;transform:none;pointer-events:auto;animation:btnPulse 2.6s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 16px 36px rgba(160,115,110,.3)}50%{box-shadow:0 18px 42px rgba(160,115,110,.4),0 0 34px 4px rgba(255,233,210,.75)}}
+#garden{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;visibility:hidden;opacity:0;
+ transition:opacity 1.2s var(--ease),visibility 1.2s;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #garden::-webkit-scrollbar{display:none}
-.walk{position:relative;height:820vh;width:100%;flex:none}
-.scene{position:sticky;top:0;height:100dvh;overflow:hidden}
-.bank{transition:opacity 1.2s ease}
-.bank.dim{opacity:0!important}
-.step{position:absolute;left:50%;top:55%;width:min(60vw,290px);z-index:5;will-change:transform,opacity;pointer-events:none}
-.step .rope{position:absolute;left:-55%;right:-55%;top:-30px;height:44px;pointer-events:none}
-.step .rope svg{width:100%;height:100%;overflow:visible}
-.step .card{position:relative;padding:5.5% 5.5% 19%;background:#fffdf8;border-radius:3px;
- box-shadow:0 26px 44px rgba(110,75,85,.34),0 5px 12px rgba(110,75,85,.18);
- transform-origin:50% -16px;animation:sway var(--t,6s) ease-in-out infinite alternate}
-.step .card img{width:100%;aspect-ratio:.82;object-fit:cover;display:block;border-radius:2px}
-.step .card::before{content:"";position:absolute;left:50%;top:-14px;width:15px;height:27px;transform:translateX(-50%) rotate(-3deg);z-index:2;
- border-radius:3px;background:linear-gradient(90deg,#c9a06b,#e2c491 45%,#b98d58);
- box-shadow:0 3px 6px rgba(110,80,50,.35),inset 0 0 0 1px rgba(120,85,45,.35)}
-.step .num{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-size:15px;letter-spacing:.3em;text-indent:.3em;color:#b09484;font-style:italic}
-.walk-hint{position:absolute;left:0;right:0;bottom:max(4vh,env(safe-area-inset-bottom));z-index:8;text-align:center;
- font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#96657a;text-shadow:0 1px 14px rgba(255,255,255,.95);
- animation:breathe 2.8s ease-in-out infinite;transition:opacity .6s ease;pointer-events:none}
-.dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:9px;pointer-events:none}
-.dots i{width:5px;height:5px;border-radius:50%;background:rgba(150,101,122,.32);transition:all .45s ease}
-.dots i.on{background:#d98aa3;transform:scale(1.9);box-shadow:0 0 10px rgba(217,138,163,.8)}
-.finale{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;
- opacity:0;pointer-events:none;text-align:center;padding:0 8vw}
-.finale .script{font-size:clamp(46px,13vw,72px);color:#96657a;text-shadow:0 2px 30px rgba(255,255,255,.95)}
-.finale p{margin-top:14px;font-size:14px;letter-spacing:.34em;text-indent:.34em;color:#a68d80;font-style:italic}
-.finale button{margin-top:34px;padding:13px 38px;border:1px solid rgba(217,138,163,.65);border-radius:999px;
- background:rgba(255,253,248,.88);color:#a96f84;font-family:inherit;font-size:15px;letter-spacing:.3em;text-indent:.3em;cursor:pointer;
- box-shadow:0 14px 30px rgba(201,130,155,.28)}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+#garden.on{visibility:visible;opacity:1}
+#track{height:980vh;position:relative}
+#scene{position:sticky;top:0;height:100dvh;overflow:hidden;perspective:950px;perspective-origin:50% 42%}
+.g-layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
+#gSky{background:linear-gradient(180deg,#fdf0dc 0%,#f9e2d9 34%,#eed3d6 58%,#cdb9c4 100%)}
+#gSun{left:50%;top:4%;right:auto;bottom:auto;width:64vmin;height:64vmin;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(255,252,235,.98),rgba(255,238,205,.5) 40%,transparent 70%);animation:sunPulse 6s ease-in-out infinite}
+#gArch{position:absolute;left:50%;top:15%;width:min(58vw,330px);height:56dvh;transform:translateX(-50%);
+ border:14px solid rgba(250,243,230,.9);border-bottom:none;border-radius:999px 999px 0 0;
+ box-shadow:0 0 60px rgba(255,240,210,.8),inset 0 0 70px rgba(255,244,220,.75),0 24px 50px rgba(140,110,115,.22)}
+#gArch::before,#gArch::after{content:"";position:absolute;inset:-30px;border-radius:inherit;
+ background:radial-gradient(circle at 8% 12%,rgba(244,190,205,.9) 0 14px,transparent 15px),
+ radial-gradient(circle at 92% 10%,rgba(255,225,190,.95) 0 12px,transparent 13px),
+ radial-gradient(circle at 4% 42%,rgba(210,195,232,.85) 0 11px,transparent 12px),
+ radial-gradient(circle at 96% 44%,rgba(244,190,205,.9) 0 13px,transparent 14px),
+ radial-gradient(circle at 22% 2%,rgba(255,240,215,.95) 0 10px,transparent 11px),
+ radial-gradient(circle at 78% 1%,rgba(244,200,215,.9) 0 11px,transparent 12px)}
+#gArch::after{animation:archGlow 5s ease-in-out infinite}
+@keyframes archGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.flowerSide{position:absolute;top:6%;height:88%;width:52%;object-fit:cover;
+ -webkit-mask-image:linear-gradient(90deg,#000 26%,transparent 88%);mask-image:linear-gradient(90deg,#000 26%,transparent 88%)}
+.flowerSide.l{left:-14%}.flowerSide.r{right:-14%;transform:scaleX(-1)}
+#gFar{opacity:.55;filter:blur(3px) brightness(1.06)}
+#gMid{opacity:.82;filter:blur(1px)}
+#gPathWrap{inset:auto 0 0 0;height:58dvh;perspective:520px;perspective-origin:50% 0%}
+#gPath{position:absolute;left:50%;bottom:-12%;width:min(150vw,760px);height:135%;transform-origin:50% 100%;
+ transform:translateX(-50%) rotateX(63deg);border-radius:46% 46% 0 0;
+ background:repeating-linear-gradient(0deg,rgba(255,250,240,.5) 0 3px,transparent 3px 92px),
+  repeating-linear-gradient(90deg,rgba(150,125,118,.16) 0 2px,transparent 2px 118px),
+  radial-gradient(80% 100% at 50% 0%,#f4e7d4 0%,#e3cdbd 46%,#c3a99f 100%);
+ box-shadow:inset 0 0 90px rgba(255,246,228,.75),inset 90px 0 90px rgba(150,120,125,.28),inset -90px 0 90px rgba(150,120,125,.28);
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%);mask-image:linear-gradient(180deg,transparent,#000 16%)}
+#gGrass{inset:auto 0 0 0;height:34dvh;background:linear-gradient(180deg,transparent,rgba(146,166,138,.4) 55%,rgba(116,142,112,.62));
+ -webkit-mask-image:radial-gradient(72% 100% at 50% 100%,transparent 42%,#000 78%);mask-image:radial-gradient(72% 100% at 50% 100%,transparent 42%,#000 78%)}
+.mist{position:absolute;left:-30%;width:160%;height:15dvh;border-radius:50%;filter:blur(18px);
+ background:radial-gradient(ellipse,rgba(255,250,242,.75),transparent 70%);animation:mistMove 13s ease-in-out infinite alternate}
+@keyframes mistMove{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.beam{position:absolute;top:-12%;height:125%;width:15vw;transform:rotate(14deg);mix-blend-mode:screen;filter:blur(7px);
+ background:linear-gradient(180deg,rgba(255,244,205,.55),transparent 78%);animation:beamSway 9s ease-in-out infinite alternate}
+@keyframes beamSway{from{transform:rotate(11deg);opacity:.55}to{transform:rotate(17deg);opacity:1}}
+#gFore{filter:blur(5px) brightness(1.03);opacity:.92;z-index:26}
+#gFore img{position:absolute;bottom:-9%;width:56vw;max-width:340px;aspect-ratio:1.25;object-fit:cover;
+ -webkit-mask-image:radial-gradient(78% 78% at 50% 82%,#000 40%,transparent 78%);mask-image:radial-gradient(78% 78% at 50% 82%,#000 40%,transparent 78%)}
+#gFore .fl{left:-15%}#gFore .fr{right:-15%;transform:scaleX(-1)}
+#cat{position:absolute;right:5%;bottom:4.5%;width:min(23vw,112px);border-radius:46%;opacity:.92;
+ -webkit-mask-image:radial-gradient(76% 76% at 50% 50%,#000 58%,transparent 80%);mask-image:radial-gradient(76% 76% at 50% 50%,#000 58%,transparent 80%);
+ animation:catBob 4.6s ease-in-out infinite}
+@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#gTitle{position:absolute;left:0;right:0;top:6.5dvh;text-align:center;z-index:30;pointer-events:none}
+#gTitle .script{font-size:clamp(34px,9vw,50px);color:#86656b;text-shadow:0 2px 22px rgba(255,246,230,.95)}
+#gTitle .sub{margin-top:4px;font-size:12px;letter-spacing:.5em;text-indent:.5em;color:#9a7d76}
+#photos{position:absolute;inset:0;transform-style:preserve-3d;z-index:20}
+.unit{position:absolute;left:50%;top:47%;width:min(62vw,300px);transform-style:preserve-3d;will-change:transform,opacity;pointer-events:none}
+.unit .rope{position:absolute;left:50%;bottom:calc(100% - 6px);width:190%;height:64px;transform:translateX(-50%);overflow:visible}
+.unit .rope path{fill:none;stroke:#a9835f;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 2px 2px rgba(120,90,70,.35))}
+.unit .sway{transform-origin:50% -38px;animation:sway 4.8s ease-in-out infinite alternate;transform-style:preserve-3d}
+@keyframes sway{from{transform:rotate(-1.7deg) rotateY(-3deg)}to{transform:rotate(1.7deg) rotateY(3deg)}}
+.polaroid{position:relative;background:linear-gradient(180deg,#fffefa,#faf4ea);padding:11px 11px 38px;border-radius:5px;
+ box-shadow:0 30px 55px rgba(105,75,78,.38),0 6px 16px rgba(105,75,78,.25),inset 0 0 0 1px rgba(210,190,175,.5)}
+.polaroid img{width:100%;aspect-ratio:.78;object-fit:cover;display:block;border-radius:2px}
+.polaroid::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;
+ background:linear-gradient(118deg,rgba(255,255,255,.5),transparent 42%)}
+.clip{position:absolute;left:50%;top:-17px;width:15px;height:34px;transform:translateX(-50%) rotate(-3deg);z-index:3;
+ background:linear-gradient(90deg,#c99f6d,#e8c491 48%,#b98a58);border-radius:3px;box-shadow:0 3px 7px rgba(110,80,60,.4)}
+.clip::after{content:"";position:absolute;left:1px;right:1px;top:13px;height:3px;background:rgba(120,90,60,.55);border-radius:2px}
+.unit .num{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:13px;font-style:italic;letter-spacing:.3em;color:#b09385}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:8px}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 5px rgba(140,105,105,.4);transition:all .45s var(--ease)}
+#dots i.on{background:#e8a7b8;transform:scale(1.65)}
+#walkHint{position:fixed;left:0;right:0;bottom:5dvh;z-index:35;text-align:center;font-size:13px;letter-spacing:.5em;text-indent:.5em;
+ color:#8d7068;text-shadow:0 1px 14px rgba(255,248,236,.95);animation:breathe 2.8s ease-in-out infinite;transition:opacity .8s}
+#ending{position:absolute;inset:0;z-index:32;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ opacity:0;pointer-events:none;text-align:center;padding:24px}
+#ending .script{font-size:clamp(44px,12vw,68px);color:#7d5f63;text-shadow:0 2px 30px rgba(255,246,230,1)}
+#ending p{margin-top:12px;font-size:14px;letter-spacing:.42em;text-indent:.42em;color:#967a70}
+#againBtn{margin-top:36px;padding:13px 38px 13px 44px;border:1px solid rgba(255,255,255,.9);border-radius:999px;cursor:pointer;
+ font-family:inherit;font-size:15px;letter-spacing:.4em;color:#7d5f63;background:rgba(255,252,246,.85);
+ box-shadow:0 14px 32px rgba(160,115,110,.32);backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.2s!important}}
 </style>
 </head>
 <body>
-<div class="glow"></div>
-
-<!-- Stage 1 : envelope -->
-<section class="stage" id="stage-env">
-  <div class="env-wrap" id="envWrap" role="button" aria-label="打开信封">
-    <div class="envelope" id="envelope">
-      <div class="env-body"><div class="env-side"></div></div>
-      <div class="letter-mini"><div class="script">Pan</div></div>
-      <div class="flap"><div class="flap-face"></div><div class="flap-lace"></div></div>
-      <svg class="bow" viewBox="0 0 120 64" aria-hidden="true">
-        <path d="M60 32 C40 6 8 2 6 20 C4 38 38 44 60 32Z" fill="#f2c3d2"/>
-        <path d="M60 32 C80 6 112 2 114 20 C116 38 82 44 60 32Z" fill="#eeb4c8"/>
-        <path d="M60 32 C44 16 20 12 16 21 C13 31 40 36 60 32Z" fill="#f8d7e1"/>
-        <path d="M60 32 C76 16 100 12 104 21 C107 31 80 36 60 32Z" fill="#f5cbda"/>
-        <path d="M56 38 L46 62 L58 56 L64 62 L64 38Z" fill="#eeb4c8"/>
-        <rect x="52" y="24" width="16" height="17" rx="6" fill="#e5a3ba"/>
-      </svg>
+<div id="bg">
+  <img class="side l" src="img/flower1.jpg" alt="">
+  <img class="side r" src="img/flower1.jpg" alt="">
+  <div id="rays"></div><div id="sun"></div>
+</div>
+<canvas id="particles"></canvas>
+<div id="vignette"></div>
+<section class="stage" id="stageEnv">
+  <div id="envScene" role="button" aria-label="拆开信封">
+    <div id="envFloat">
+      <div id="envelope">
+        <img class="layer" id="envBack" src="img/env-pearl.jpg" alt="蕾丝珍珠信封">
+        <img id="letterMini" src="img/letter-card.jpg" alt="">
+        <div id="flapBack"></div>
+        <img class="layer" id="envFront" src="img/env-pearl.jpg" alt="">
+        <img class="layer" id="flap" src="img/env-pearl.jpg" alt="">
+        <div id="seal"></div>
+        <div id="envShine"></div>
+      </div>
     </div>
+    <div id="envShadow"></div>
   </div>
   <div class="hint">轻 轻 点 开</div>
 </section>
-
-<!-- Stage 2 : letter -->
-<section class="stage hidden" id="stage-letter">
-  <div class="letter-card" id="letterCard">
-    <div class="to script">To my friend Pan</div>
-    <div class="rule"></div>
-    <div class="sub">a little garden, for you</div>
-    <button class="enter-btn" id="enterBtn" type="button">进 入 花 园</button>
-    <div class="hint" id="letterHint">点 一 下 信 纸</div>
-  </div>
-</section>
-
-<!-- Stage 3 : garden, step by step -->
-<section class="stage hidden" id="garden">
- <div class="walk" id="walk">
-  <div class="scene" id="scene">
-    <div class="sky"></div><div class="sun"></div><div class="arch" id="arch"></div>
-    <img class="bank back l" data-bank="0" src="img/flower5.jpg" alt="">
-    <img class="bank back r" data-bank="0" src="img/flower4.jpg" alt="">
-    <img class="bank back l dim" data-bank="1" src="img/flower1.jpg" alt="">
-    <img class="bank back r dim" data-bank="1" src="img/flower3.jpg" alt="">
-    <div class="path-wrap"><div class="path" id="path"></div></div>
-    <div class="grass l"></div><div class="grass r"></div>
-    <img class="bank l" data-bank="0" src="img/flower1.jpg" alt="">
-    <img class="bank r" data-bank="0" src="img/flower3.jpg" alt="">
-    <img class="bank l dim" data-bank="1" src="img/flower5.jpg" alt="">
-    <img class="bank r dim" data-bank="1" src="img/flower4.jpg" alt="">
-    <div class="rays"></div>
-    <div id="steps"></div>
-    <div class="finale" id="finale">
-      <div class="script">To my friend Pan</div>
-      <p>every step, a little garden</p>
-      <button type="button" id="againBtn">再 走 一 遍</button>
+<section class="stage hidden" id="stageLetter">
+  <div id="letterWrap" role="button" aria-label="信纸">
+    <img id="letterBack" src="img/paper-aged.jpg" alt="">
+    <div id="letterCard">
+      <img class="main" src="img/letter-card.jpg" alt="浮雕信纸">
+      <div id="letterText">
+        <div class="to script">To my friend Pan</div>
+        <div class="sub">A GARDEN FOR YOU</div>
+      </div>
+      <div class="shine"></div><img id="bowAccent" src="img/env-pink.jpg" alt="">
     </div>
-    <img class="cat" src="img/cat.jpg" alt="">
-    <div class="garden-title script" id="gardenTitle">Pan&rsquo;s Garden</div>
-    <div class="dots" id="dots"></div>
-    <div class="walk-hint" id="walkHint">向 下 滑 ， 慢 慢 走</div>
-    <div class="vignette"></div>
   </div>
- </div>
+  <button id="enterBtn">进 入 花 园</button>
+  <div class="hint" id="letterHint">点 一 下 信 纸</div>
 </section>
-
-<div class="grain"></div>
-
+<div id="garden">
+  <div id="track">
+    <div id="scene">
+      <div class="g-layer" id="gSky"></div>
+      <div class="g-layer" id="gSun"></div>
+      <div class="g-layer" id="gFar">
+        <img class="flowerSide l" src="img/flower3.jpg" alt=""><img class="flowerSide r" src="img/flower3.jpg" alt="">
+      </div>
+      <div class="g-layer" id="gArchWrap"><div id="gArch"></div></div>
+      <div class="g-layer" id="gMid">
+        <img class="flowerSide l" src="img/flower4.jpg" alt=""><img class="flowerSide r" src="img/flower4.jpg" alt="">
+      </div>
+      <div class="g-layer" id="gPathWrap"><div id="gPath"></div></div>
+      <div class="g-layer" id="gGrass"></div>
+      <div class="g-layer" id="gMist">
+        <div class="mist" style="top:52%"></div>
+        <div class="mist" style="top:70%;animation-delay:-6s;opacity:.8"></div>
+        <div class="mist" style="top:34%;animation-delay:-3s;opacity:.55"></div>
+      </div>
+      <div class="g-layer" id="gBeams">
+        <div class="beam" style="left:24%"></div>
+        <div class="beam" style="left:52%;animation-delay:-4s;width:10vw"></div>
+        <div class="beam" style="left:74%;animation-delay:-7s"></div>
+      </div>
+      <div id="photos"></div>
+      <div class="g-layer" id="gFore">
+        <img class="fl" src="img/flower5.jpg" alt=""><img class="fr" src="img/flower5.jpg" alt="">
+        <img id="cat" src="img/cat.jpg" alt="">
+      </div>
+      <div id="gTitle"><div class="script">Pan's Garden</div><div class="sub">一 步 一 景</div></div>
+      <div id="ending">
+        <div class="script">To my friend Pan</div>
+        <p>愿 你 每 一 天 都 有 花 开</p>
+        <button id="againBtn">再 走 一 遍</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="dots" hidden></div>
+<div id="walkHint" hidden>向 下 滑，慢 慢 走</div>
+<div id="grain"></div>
 <script>
-(function(){
-  "use strict";
-  var state = 0; // 0 envelope, 1 letter, 2 garden
-  var env = document.getElementById('envelope');
-  var stageEnv = document.getElementById('stage-env');
-  var stageLetter = document.getElementById('stage-letter');
-  var garden = document.getElementById('garden');
-  var enterBtn = document.getElementById('enterBtn');
-  var letterHint = document.getElementById('letterHint');
-
-  // drifting petals
-  for (var i = 0; i < 16; i++) {
-    var p = document.createElement('div');
-    p.className = 'petal';
-    var s = 7 + Math.random() * 11;
-    p.style.width = s + 'px'; p.style.height = s + 'px';
-    p.style.left = (Math.random() * 100) + 'vw';
-    p.style.setProperty('--drift', (Math.random() * 16 - 8) + 'vw');
-    p.style.animationDuration = (11 + Math.random() * 12) + 's';
-    p.style.animationDelay = (-Math.random() * 16) + 's';
-    p.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
-    document.body.appendChild(p);
-  }
-  document.getElementById('envWrap').addEventListener('click', function(){
-    if (state !== 0) return;
-    state = 1;
-    env.classList.add('open');
-    setTimeout(function(){
-      stageEnv.classList.add('hidden');
-      stageLetter.classList.remove('hidden');
-    }, 1900);
-  });
-
-  document.getElementById('letterCard').addEventListener('click', function(e){
-    if (state !== 1) return;
-    if (e.target === enterBtn) return;
-    enterBtn.classList.add('show');
-    letterHint.style.opacity = '0';
-  });
-
-  enterBtn.addEventListener('click', function(){
-    if (state !== 1) return;
-    state = 2;
-    stageLetter.classList.add('hidden');
-    garden.classList.remove('hidden');
-    window.__startWalk();
-  });
-
-  // ---- step-by-step garden walk ----
-  var PHOTOS = 13;
-  var stepsEl = document.getElementById('steps');
-  var dotsEl = document.getElementById('dots');
-  var walkHint = document.getElementById('walkHint');
-  var finale = document.getElementById('finale');
-  var gardenTitle = document.getElementById('gardenTitle');
-  var pathEl = document.getElementById('path');
-  var archEl = document.getElementById('arch');
-  var banks = garden.querySelectorAll('[data-bank]');
-  var ropeSvg = '<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">'
-    + '<path d="M0 1 Q 50 15 100 1" fill="none" stroke="#a67f55" stroke-width="1.1"/>'
-    + '<path d="M0 1 Q 50 15 100 1" fill="none" stroke="#e2c491" stroke-width="0.45" stroke-dasharray="2.4 1.4"/></svg>';
-  var figs = [], dots = [];
-  for (var k = 0; k < PHOTOS; k++) {
-    var fig = document.createElement('figure');
-    fig.className = 'step';
-    fig.style.setProperty('--t', (5.2 + (k % 5) * 0.45) + 's');
-    fig.style.setProperty('--r', ((k % 2 ? 1 : -1) * (1.6 + (k % 3) * 0.7)) + 'deg');
-    fig.innerHTML = '<div class="rope">' + ropeSvg + '</div>'
-      + '<div class="card"><img src="img/pan' + (k + 1) + '.jpg" alt="Pan" decoding="async"'
-      + (k > 2 ? ' loading="lazy"' : '') + '>'
-      + '<div class="num">' + (k + 1) + ' / ' + PHOTOS + '</div></div>';
-    stepsEl.appendChild(fig);
-    figs.push(fig);
-    var d = document.createElement('i');
-    dotsEl.appendChild(d);
-    dots.push(d);
-  }
-  // bokeh
-  for (var j = 0; j < 9; j++) {
-    var b = document.createElement('div');
-    b.className = 'bokeh';
-    var bs = 26 + Math.random() * 70;
-    b.style.width = bs + 'px'; b.style.height = bs + 'px';
-    b.style.left = (Math.random() * 92) + '%';
-    b.style.top = (Math.random() * 80) + '%';
-    b.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
-    b.style.animationDelay = (-Math.random() * 8) + 's';
-    document.getElementById('scene').appendChild(b);
-  }
-
-  var targetS = 0, curS = 0, rafOn = false, lastBank = -1, lastDot = -1;
-  function readScroll() {
-    var max = garden.scrollHeight - garden.clientHeight;
-    var p = max > 0 ? garden.scrollTop / max : 0;
-    targetS = p * (PHOTOS + 0.9); // 0 .. 13.9, finale after last photo
-    walkHint.style.opacity = garden.scrollTop > 40 ? '0' : '1';
-  }
-  function render() {
-    curS += (targetS - curS) * 0.085;
-    if (Math.abs(targetS - curS) < 0.0004) curS = targetS;
-    var s = curS;
-    for (var i = 0; i < PHOTOS; i++) {
-      var t = s - i;                 // <0 ahead (far), 0 centre, >0 passed
-      var fig = figs[i];
-      if (t < -2.3 || t > 1.25) { if (fig.style.display !== 'none') fig.style.display = 'none'; continue; }
-      if (fig.style.display === 'none') fig.style.display = '';
-      var side = i % 2 ? 1 : -1;
-      var scale, x, y, op;
-      if (t <= 0) {
-        scale = Math.exp(t * 0.82);
-        x = side * 11 * Math.max(0, 1 + t * 0.55);
-        y = t * 17;
-        op = t < -1.7 ? Math.max(0, (t + 2.3) / 0.6) : 1;
-      } else {
-        scale = 1 + t * 1.45;
-        x = side * (11 + t * 42);
-        y = t * 15;
-        op = t > 0.55 ? Math.max(0, 1 - (t - 0.55) / 0.55) : 1;
-      }
-      fig.style.zIndex = String(20 - Math.round(Math.abs(t) * 6));
-      fig.style.opacity = op.toFixed(3);
-      fig.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh) scale(' + scale.toFixed(3) + ')';
-      fig.style.filter = t < -0.9 ? 'blur(' + Math.min(3, (-t - 0.9) * 2.2).toFixed(2) + 'px) brightness(1.08)' : '';
-    }
-    // walking feel: path stones flow, arch breathes closer, title fades
-    pathEl.style.backgroundPosition = '0 ' + (s * 150).toFixed(1) + 'px, 0 0, 0 0';
-    archEl.style.transform = 'translateX(-50%) scale(' + (1 + Math.min(s, PHOTOS) * 0.012).toFixed(3) + ')';
-    gardenTitle.style.opacity = String(Math.max(0, 1 - s * 1.6));
-    // flower banks alternate every step: one step, one scene
-    var bankIdx = Math.floor(Math.max(0, Math.min(PHOTOS - 1, s))) % 2;
-    if (bankIdx !== lastBank) {
-      lastBank = bankIdx;
-      banks.forEach(function(el){ el.classList.toggle('dim', +el.dataset.bank !== bankIdx); });
-    }
-    var dotIdx = Math.round(Math.max(0, Math.min(PHOTOS - 1, s)));
-    if (dotIdx !== lastDot) {
-      lastDot = dotIdx;
-      dots.forEach(function(el, di){ el.classList.toggle('on', di === dotIdx); });
-    }
-    var fin = Math.max(0, Math.min(1, (s - (PHOTOS - 0.15)) / 0.75));
-    finale.style.opacity = fin.toFixed(3);
-    finale.style.pointerEvents = fin > 0.7 ? 'auto' : 'none';
-    if (state === 2) requestAnimationFrame(render); else rafOn = false;
-  }
-  garden.addEventListener('scroll', readScroll, { passive: true });
-  document.getElementById('againBtn').addEventListener('click', function(){
-    garden.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  window.__startWalk = function(){
-    garden.scrollTop = 0; targetS = 0; curS = 0; readScroll();
-    if (!rafOn) { rafOn = true; requestAnimationFrame(render); }
-  };
-})();
+"use strict";
+const $=s=>document.querySelector(s);
+let px=0,py=0,tpx=0,tpy=0,gardenOn=false;
+addEventListener("pointermove",e=>{tpx=e.clientX/innerWidth-.5;tpy=e.clientY/innerHeight-.5},{passive:true});
+addEventListener("deviceorientation",e=>{if(e.gamma!=null){tpx=Math.max(-.5,Math.min(.5,e.gamma/70));tpy=Math.max(-.5,Math.min(.5,(e.beta-45)/90))}},{passive:true});
+const envScene=$("#envScene"),envelope=$("#envelope");
+for(let i=0;i<14;i++){const s=document.createElement("span");s.className="spark";s.textContent="✦";
+ s.style.left=(Math.random()*104-2)+"%";s.style.top=(Math.random()*100)+"%";
+ s.style.fontSize=(9+Math.random()*15)+"px";s.style.animationDelay=(-Math.random()*2.6)+"s";
+ envelope.appendChild(s)}
+const cv=$("#particles"),ctx=cv.getContext("2d");let W,H;const parts=[];
+function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;
+ cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px"}
+resize();addEventListener("resize",resize);
+const N=innerWidth<640?46:70;
+for(let i=0;i<N;i++)parts.push({x:Math.random(),y:Math.random(),s:.5+Math.random(),petal:Math.random()<.55,
+ ph:Math.random()*6.28,sp:.00012+Math.random()*.00035,rot:Math.random()*6.28,vr:(Math.random()-.5)*.01});
+function drawParts(t){
+ ctx.clearRect(0,0,W,H);
+ for(const p of parts){
+  p.y+=p.sp*(p.petal?1.6:.7);p.ph+=.008;p.rot+=p.vr;
+  if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+  const x=(p.x+Math.sin(p.ph)*.018+px*.03*p.s)*W,y=p.y*H,d=devicePixelRatio;
+  ctx.save();ctx.translate(x,y);ctx.rotate(p.rot);
+  if(p.petal){const r=7*p.s*d;ctx.beginPath();
+   ctx.moveTo(0,-r);ctx.quadraticCurveTo(r*1.1,-r*.2,0,r);ctx.quadraticCurveTo(-r*1.1,-r*.2,0,-r);
+   const g=ctx.createLinearGradient(0,-r,0,r);g.addColorStop(0,"rgba(255,228,238,.92)");g.addColorStop(1,"rgba(232,167,184,.55)");
+   ctx.fillStyle=g;ctx.fill()}
+  else{ctx.beginPath();ctx.arc(0,0,1.7*p.s*d,0,6.29);
+   ctx.fillStyle="rgba(255,240,205,"+(.35+.4*Math.abs(Math.sin(t*.001+p.ph*3)))+")";
+   ctx.shadowColor="rgba(255,226,170,.95)";ctx.shadowBlur=9*d;ctx.fill()}
+  ctx.restore()}
+}
+const letterCard=$("#letterCard");
+function tiltLoop(t){
+ px+=(tpx-px)*.055;py+=(tpy-py)*.055;
+ if(!envScene.classList.contains("opening"))
+  envelope.style.transform=`rotateY(${px*15}deg) rotateX(${-py*11}deg)`;
+ letterCard.style.transform=`rotateY(${px*9}deg) rotateX(${-py*7}deg)`;
+ drawParts(t);
+ if(gardenOn)renderGarden();
+ requestAnimationFrame(tiltLoop);
+}
+let opened=false;
+envScene.addEventListener("click",()=>{
+ if(opened)return;opened=true;envScene.classList.add("opening");
+ const r=$("#seal").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(let i=0;i<26;i++){const b=document.createElement("span");b.className="burst";
+  const a=Math.random()*6.28,d=90+Math.random()*230;
+  b.style.left=cx+"px";b.style.top=cy+"px";
+  const s=7+Math.random()*13;b.style.width=s+"px";b.style.height=s+"px";
+  b.style.setProperty("--bx",Math.cos(a)*d+"px");
+  b.style.setProperty("--by",(Math.sin(a)*d-70)+"px");
+  b.style.setProperty("--br",(Math.random()*540-270)+"deg");
+  document.body.appendChild(b);setTimeout(()=>b.remove(),1350)}
+ setTimeout(()=>{$("#stageEnv").classList.add("hidden");$("#stageLetter").classList.remove("hidden")},2350);
+});
+let letterClicked=false;
+$("#letterWrap").addEventListener("click",()=>{
+ if(letterClicked)return;letterClicked=true;
+ $("#enterBtn").classList.add("show");$("#letterHint").style.opacity="0";
+});
+const garden=$("#garden"),photosEl=$("#photos"),dotsEl=$("#dots"),units=[];
+for(let i=1;i<=13;i++){
+ const u=document.createElement("div");u.className="unit";
+ u.innerHTML=`<svg class="rope" viewBox="0 0 400 64" preserveAspectRatio="none"><path d="M-10 4 Q 200 74 410 4"/></svg>
+  <div class="sway" style="animation-delay:${(-i*.63).toFixed(2)}s;animation-duration:${(4.2+(i%4)*.5).toFixed(1)}s">
+   <div class="polaroid"><span class="clip"></span>
+   <img src="img/pan${i}.jpg" alt="Pan 的照片 ${i}" ${i>3?'loading="lazy"':""}>
+   <div class="num">${i} / 13</div></div></div>`;
+ photosEl.appendChild(u);units.push(u);
+ dotsEl.appendChild(document.createElement("i"));
+}
+const dots=[...dotsEl.children];
+$("#enterBtn").addEventListener("click",()=>{
+ $("#stageLetter").classList.add("hidden");
+ garden.classList.add("on");gardenOn=true;
+ dotsEl.hidden=false;$("#walkHint").hidden=false;
+ garden.scrollTop=0;
+});
+$("#againBtn").addEventListener("click",()=>garden.scrollTo({top:0,behavior:"smooth"}));
+const gFar=$("#gFar"),gMid=$("#gMid"),gFore=$("#gFore"),gArchWrap=$("#gArchWrap"),
+ gPath=$("#gPath"),gTitle=$("#gTitle"),ending=$("#ending"),walkHint=$("#walkHint");
+let lastStep=-1;
+function renderGarden(){
+ const max=garden.scrollHeight-garden.clientHeight;
+ const prog=max>0?garden.scrollTop/max:0;
+ const step=prog*14.2;
+ gFar.style.transform=`translate3d(${px*-16}px,${py*-8-prog*26}px,0) scale(${1.04+prog*.05})`;
+ gMid.style.transform=`translate3d(${px*-34}px,${py*-16-prog*54}px,0) scale(${1.06+prog*.1})`;
+ gFore.style.transform=`translate3d(${px*-64}px,${py*-26+prog*36}px,0) scale(${1.05+prog*.13})`;
+ gArchWrap.style.transform=`translate3d(${px*-10}px,${py*-6}px,0) scale(${.92+prog*.34})`;
+ gPath.style.backgroundPosition=`0 ${(prog*2600).toFixed(0)}px,0 0,0 0`;
+ gTitle.style.opacity=Math.max(0,1-prog*9);
+ gTitle.style.transform=`translateY(${-prog*90}px)`;
+ walkHint.style.opacity=prog>.015?"0":"1";
+ const cur=Math.max(0,Math.min(12,Math.round(step)));
+ if(cur!==lastStep){lastStep=cur;dots.forEach((d,i)=>d.classList.toggle("on",i===cur))}
+ units.forEach((u,i)=>{
+  const d=i-step;
+  if(d>3.4||d<-1.35){u.style.display="none";return}
+  u.style.display="block";
+  const side=i%2?1:-1;
+  const z=-Math.max(0,d)*430+(d<0?-d*260:0);
+  const x=side*(d>0?Math.min(d,1.6)*13:Math.min(-d,1)*46);
+  const y=d>0?d*-4.5:-d*9;
+  const sc=d>0?1/(1+d*.55):1+(-d)*.55;
+  const op=d>2.6?Math.max(0,1-(d-2.6)*1.6):(d<-0.55?Math.max(0,1-(-d-.55)*1.5):1);
+  const blur=d>1.15?Math.min(5,(d-1.15)*3.2):0;
+  u.style.opacity=op;
+  u.style.filter=blur?`blur(${blur.toFixed(1)}px) brightness(1.05)`:"none";
+  u.style.transform=`translate(-50%,-50%) translate3d(${x+px*-22}vw,${y+py*-12}vh,${z}px) rotateY(${side*-13*(d>0?Math.min(d,1):1)+px*7}deg) scale(${sc})`;
+  u.style.zIndex=String(40-Math.round(Math.abs(d)*8));
+ });
+ const e=Math.max(0,Math.min(1,(step-12.55)/1.1));
+ ending.style.opacity=e;
+ ending.style.pointerEvents=e>.6?"auto":"none";
+ ending.style.transform=`translateY(${(1-e)*36}px) scale(${.94+e*.06})`;
+}
+requestAnimationFrame(tiltLoop);
 </script>
 </body>
 </html>
