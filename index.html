@@ -105,85 +105,30 @@ img{user-select:none;-webkit-user-drag:none}
 #enterBtn.show{opacity:1;transform:none;pointer-events:auto;animation:btnPulse 2.6s ease-in-out infinite}
 @keyframes btnPulse{0%,100%{box-shadow:0 16px 36px rgba(160,115,110,.3)}50%{box-shadow:0 18px 42px rgba(160,115,110,.4),0 0 34px 4px rgba(255,233,210,.75)}}
 #garden{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;visibility:hidden;opacity:0;
- transition:opacity 1.2s var(--ease),visibility 1.2s;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ transition:opacity 1.2s var(--ease),visibility 1.2s;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#f7e8d8}
 #garden::-webkit-scrollbar{display:none}
 #garden.on{visibility:visible;opacity:1}
 #track{height:980vh;position:relative}
-#scene{position:sticky;top:0;height:100dvh;overflow:hidden;perspective:950px;perspective-origin:50% 42%}
-.g-layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
-#gSky{background:linear-gradient(180deg,#fdf0dc 0%,#f9e2d9 34%,#eed3d6 58%,#cdb9c4 100%)}
-#gSun{left:50%;top:4%;right:auto;bottom:auto;width:64vmin;height:64vmin;transform:translateX(-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(255,252,235,.98),rgba(255,238,205,.5) 40%,transparent 70%);animation:sunPulse 6s ease-in-out infinite}
-#gArch{position:absolute;left:50%;top:15%;width:min(58vw,330px);height:56dvh;transform:translateX(-50%);
- border:14px solid rgba(250,243,230,.9);border-bottom:none;border-radius:999px 999px 0 0;
- box-shadow:0 0 60px rgba(255,240,210,.8),inset 0 0 70px rgba(255,244,220,.75),0 24px 50px rgba(140,110,115,.22)}
-#gArch::before,#gArch::after{content:"";position:absolute;inset:-30px;border-radius:inherit;
- background:radial-gradient(circle at 8% 12%,rgba(244,190,205,.9) 0 14px,transparent 15px),
- radial-gradient(circle at 92% 10%,rgba(255,225,190,.95) 0 12px,transparent 13px),
- radial-gradient(circle at 4% 42%,rgba(210,195,232,.85) 0 11px,transparent 12px),
- radial-gradient(circle at 96% 44%,rgba(244,190,205,.9) 0 13px,transparent 14px),
- radial-gradient(circle at 22% 2%,rgba(255,240,215,.95) 0 10px,transparent 11px),
- radial-gradient(circle at 78% 1%,rgba(244,200,215,.9) 0 11px,transparent 12px)}
-#gArch::after{animation:archGlow 5s ease-in-out infinite}
-@keyframes archGlow{0%,100%{opacity:.55}50%{opacity:1}}
-.flowerSide{position:absolute;top:6%;height:88%;width:52%;object-fit:cover;
- -webkit-mask-image:linear-gradient(90deg,#000 26%,transparent 88%);mask-image:linear-gradient(90deg,#000 26%,transparent 88%)}
-.flowerSide.l{left:-14%}.flowerSide.r{right:-14%;transform:scaleX(-1)}
-#gFar{opacity:.55;filter:blur(3px) brightness(1.06)}
-#gMid{opacity:.82;filter:blur(1px)}
-#gPathWrap{inset:auto 0 0 0;height:58dvh;perspective:520px;perspective-origin:50% 0%}
-#gPath{position:absolute;left:50%;bottom:-12%;width:min(150vw,760px);height:135%;transform-origin:50% 100%;
- transform:translateX(-50%) rotateX(63deg);border-radius:46% 46% 0 0;
- background:repeating-linear-gradient(0deg,rgba(255,250,240,.5) 0 3px,transparent 3px 92px),
-  repeating-linear-gradient(90deg,rgba(150,125,118,.16) 0 2px,transparent 2px 118px),
-  radial-gradient(80% 100% at 50% 0%,#f4e7d4 0%,#e3cdbd 46%,#c3a99f 100%);
- box-shadow:inset 0 0 90px rgba(255,246,228,.75),inset 90px 0 90px rgba(150,120,125,.28),inset -90px 0 90px rgba(150,120,125,.28);
- -webkit-mask-image:linear-gradient(180deg,transparent,#000 16%);mask-image:linear-gradient(180deg,transparent,#000 16%)}
-#gGrass{inset:auto 0 0 0;height:34dvh;background:linear-gradient(180deg,transparent,rgba(146,166,138,.4) 55%,rgba(116,142,112,.62));
- -webkit-mask-image:radial-gradient(72% 100% at 50% 100%,transparent 42%,#000 78%);mask-image:radial-gradient(72% 100% at 50% 100%,transparent 42%,#000 78%)}
-.mist{position:absolute;left:-30%;width:160%;height:15dvh;border-radius:50%;filter:blur(18px);
- background:radial-gradient(ellipse,rgba(255,250,242,.75),transparent 70%);animation:mistMove 13s ease-in-out infinite alternate}
-@keyframes mistMove{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
-.beam{position:absolute;top:-12%;height:125%;width:15vw;transform:rotate(14deg);mix-blend-mode:screen;filter:blur(7px);
- background:linear-gradient(180deg,rgba(255,244,205,.55),transparent 78%);animation:beamSway 9s ease-in-out infinite alternate}
-@keyframes beamSway{from{transform:rotate(11deg);opacity:.55}to{transform:rotate(17deg);opacity:1}}
-#gFore{filter:blur(5px) brightness(1.03);opacity:.92;z-index:26}
-#gFore img{position:absolute;bottom:-9%;width:56vw;max-width:340px;aspect-ratio:1.25;object-fit:cover;
- -webkit-mask-image:radial-gradient(78% 78% at 50% 82%,#000 40%,transparent 78%);mask-image:radial-gradient(78% 78% at 50% 82%,#000 40%,transparent 78%)}
-#gFore .fl{left:-15%}#gFore .fr{right:-15%;transform:scaleX(-1)}
-#cat{position:absolute;right:5%;bottom:4.5%;width:min(23vw,112px);border-radius:46%;opacity:.92;
- -webkit-mask-image:radial-gradient(76% 76% at 50% 50%,#000 58%,transparent 80%);mask-image:radial-gradient(76% 76% at 50% 50%,#000 58%,transparent 80%);
- animation:catBob 4.6s ease-in-out infinite}
-@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#scene{position:sticky;top:0;height:100dvh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#glFail{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;
+ padding:32px;font-size:16px;letter-spacing:.2em;color:#8d7068;background:linear-gradient(180deg,#fdf0dc,#eed3d6)}
 #gTitle{position:absolute;left:0;right:0;top:6.5dvh;text-align:center;z-index:30;pointer-events:none}
-#gTitle .script{font-size:clamp(34px,9vw,50px);color:#86656b;text-shadow:0 2px 22px rgba(255,246,230,.95)}
-#gTitle .sub{margin-top:4px;font-size:12px;letter-spacing:.5em;text-indent:.5em;color:#9a7d76}
-#photos{position:absolute;inset:0;transform-style:preserve-3d;z-index:20}
-.unit{position:absolute;left:50%;top:47%;width:min(62vw,300px);transform-style:preserve-3d;will-change:transform,opacity;pointer-events:none}
-.unit .rope{position:absolute;left:50%;bottom:calc(100% - 6px);width:190%;height:64px;transform:translateX(-50%);overflow:visible}
-.unit .rope path{fill:none;stroke:#a9835f;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 2px 2px rgba(120,90,70,.35))}
-.unit .sway{transform-origin:50% -38px;animation:sway 4.8s ease-in-out infinite alternate;transform-style:preserve-3d}
-@keyframes sway{from{transform:rotate(-1.7deg) rotateY(-3deg)}to{transform:rotate(1.7deg) rotateY(3deg)}}
-.polaroid{position:relative;background:linear-gradient(180deg,#fffefa,#faf4ea);padding:11px 11px 38px;border-radius:5px;
- box-shadow:0 30px 55px rgba(105,75,78,.38),0 6px 16px rgba(105,75,78,.25),inset 0 0 0 1px rgba(210,190,175,.5)}
-.polaroid img{width:100%;aspect-ratio:.78;object-fit:cover;display:block;border-radius:2px}
-.polaroid::after{content:"";position:absolute;inset:0;border-radius:5px;pointer-events:none;
- background:linear-gradient(118deg,rgba(255,255,255,.5),transparent 42%)}
-.clip{position:absolute;left:50%;top:-17px;width:15px;height:34px;transform:translateX(-50%) rotate(-3deg);z-index:3;
- background:linear-gradient(90deg,#c99f6d,#e8c491 48%,#b98a58);border-radius:3px;box-shadow:0 3px 7px rgba(110,80,60,.4)}
-.clip::after{content:"";position:absolute;left:1px;right:1px;top:13px;height:3px;background:rgba(120,90,60,.55);border-radius:2px}
-.unit .num{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:13px;font-style:italic;letter-spacing:.3em;color:#b09385}
+#gTitle .script{font-size:clamp(34px,9vw,50px);color:#7c5a5e;text-shadow:0 2px 22px rgba(255,246,230,.95)}
+#gTitle .sub{margin-top:4px;font-size:12px;letter-spacing:.5em;text-indent:.5em;color:#8a6f66;text-shadow:0 1px 12px rgba(255,248,236,.9)}
+#counter{position:fixed;left:0;right:0;bottom:9dvh;z-index:35;text-align:center;font-size:14px;font-style:italic;
+ letter-spacing:.35em;text-indent:.35em;color:#fffaf0;text-shadow:0 1px 10px rgba(90,70,60,.65);pointer-events:none}
 #dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:8px}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 1px 5px rgba(140,105,105,.4);transition:all .45s var(--ease)}
 #dots i.on{background:#e8a7b8;transform:scale(1.65)}
 #walkHint{position:fixed;left:0;right:0;bottom:5dvh;z-index:35;text-align:center;font-size:13px;letter-spacing:.5em;text-indent:.5em;
- color:#8d7068;text-shadow:0 1px 14px rgba(255,248,236,.95);animation:breathe 2.8s ease-in-out infinite;transition:opacity .8s}
+ color:#fffaf0;text-shadow:0 1px 12px rgba(90,70,60,.7);animation:breathe 2.8s ease-in-out infinite;transition:opacity .8s}
 #ending{position:absolute;inset:0;z-index:32;display:flex;flex-direction:column;align-items:center;justify-content:center;
  opacity:0;pointer-events:none;text-align:center;padding:24px}
 #ending .script{font-size:clamp(44px,12vw,68px);color:#7d5f63;text-shadow:0 2px 30px rgba(255,246,230,1)}
-#ending p{margin-top:12px;font-size:14px;letter-spacing:.42em;text-indent:.42em;color:#967a70}
+#ending p{margin-top:12px;font-size:14px;letter-spacing:.42em;text-indent:.42em;color:#7c655c;text-shadow:0 1px 16px rgba(255,248,236,.95)}
 #againBtn{margin-top:36px;padding:13px 38px 13px 44px;border:1px solid rgba(255,255,255,.9);border-radius:999px;cursor:pointer;
- font-family:inherit;font-size:15px;letter-spacing:.4em;color:#7d5f63;background:rgba(255,252,246,.85);
+ font-family:inherit;font-size:15px;letter-spacing:.4em;color:#7d5f63;background:rgba(255,252,246,.88);
  box-shadow:0 14px 32px rgba(160,115,110,.32);backdrop-filter:blur(8px)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.2s!important}}
 </style>
@@ -231,32 +176,8 @@ img{user-select:none;-webkit-user-drag:none}
 <div id="garden">
   <div id="track">
     <div id="scene">
-      <div class="g-layer" id="gSky"></div>
-      <div class="g-layer" id="gSun"></div>
-      <div class="g-layer" id="gFar">
-        <img class="flowerSide l" src="img/flower3.jpg" alt=""><img class="flowerSide r" src="img/flower3.jpg" alt="">
-      </div>
-      <div class="g-layer" id="gArchWrap"><div id="gArch"></div></div>
-      <div class="g-layer" id="gMid">
-        <img class="flowerSide l" src="img/flower4.jpg" alt=""><img class="flowerSide r" src="img/flower4.jpg" alt="">
-      </div>
-      <div class="g-layer" id="gPathWrap"><div id="gPath"></div></div>
-      <div class="g-layer" id="gGrass"></div>
-      <div class="g-layer" id="gMist">
-        <div class="mist" style="top:52%"></div>
-        <div class="mist" style="top:70%;animation-delay:-6s;opacity:.8"></div>
-        <div class="mist" style="top:34%;animation-delay:-3s;opacity:.55"></div>
-      </div>
-      <div class="g-layer" id="gBeams">
-        <div class="beam" style="left:24%"></div>
-        <div class="beam" style="left:52%;animation-delay:-4s;width:10vw"></div>
-        <div class="beam" style="left:74%;animation-delay:-7s"></div>
-      </div>
-      <div id="photos"></div>
-      <div class="g-layer" id="gFore">
-        <img class="fl" src="img/flower5.jpg" alt=""><img class="fr" src="img/flower5.jpg" alt="">
-        <img id="cat" src="img/cat.jpg" alt="">
-      </div>
+      <canvas id="gl"></canvas>
+      <div id="glFail">这个浏览器打不开 3D 花园<br>换个浏览器再试试</div>
       <div id="gTitle"><div class="script">Pan's Garden</div><div class="sub">一 步 一 景</div></div>
       <div id="ending">
         <div class="script">To my friend Pan</div>
@@ -266,9 +187,11 @@ img{user-select:none;-webkit-user-drag:none}
     </div>
   </div>
 </div>
+<div id="counter" hidden>1 / 13</div>
 <div id="dots" hidden></div>
 <div id="walkHint" hidden>向 下 滑，慢 慢 走</div>
 <div id="grain"></div>
+<script src="three.min.js"></script>
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -310,7 +233,7 @@ function tiltLoop(t){
   envelope.style.transform=`rotateY(${px*15}deg) rotateX(${-py*11}deg)`;
  letterCard.style.transform=`rotateY(${px*9}deg) rotateX(${-py*7}deg)`;
  drawParts(t);
- if(gardenOn)renderGarden();
+ if(gardenOn)renderGarden(t);
  requestAnimationFrame(tiltLoop);
 }
 let opened=false;
@@ -332,63 +255,278 @@ $("#letterWrap").addEventListener("click",()=>{
  if(letterClicked)return;letterClicked=true;
  $("#enterBtn").classList.add("show");$("#letterHint").style.opacity="0";
 });
-const garden=$("#garden"),photosEl=$("#photos"),dotsEl=$("#dots"),units=[];
-for(let i=1;i<=13;i++){
- const u=document.createElement("div");u.className="unit";
- u.innerHTML=`<svg class="rope" viewBox="0 0 400 64" preserveAspectRatio="none"><path d="M-10 4 Q 200 74 410 4"/></svg>
-  <div class="sway" style="animation-delay:${(-i*.63).toFixed(2)}s;animation-duration:${(4.2+(i%4)*.5).toFixed(1)}s">
-   <div class="polaroid"><span class="clip"></span>
-   <img src="img/pan${i}.jpg" alt="Pan 的照片 ${i}" ${i>3?'loading="lazy"':""}>
-   <div class="num">${i} / 13</div></div></div>`;
- photosEl.appendChild(u);units.push(u);
- dotsEl.appendChild(document.createElement("i"));
-}
+const garden=$("#garden"),dotsEl=$("#dots"),counterEl=$("#counter"),walkHint=$("#walkHint");
+const gTitle=$("#gTitle"),ending=$("#ending");
+for(let i=0;i<13;i++)dotsEl.appendChild(document.createElement("i"));
 const dots=[...dotsEl.children];
+let glReady=false,renderer,scene,camera,photoPivots=[],petalGeo,petalPos;
+let targetP=0,curP=0,lastStep=-1;
+const CAM_START=7,CAM_END=-103.5,PHOTO_Z0=-8,PHOTO_GAP=7.5;
+function canvasTex(w,h,draw,rx,ry){
+ const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);t.anisotropy=4;return t;
+}
+function initGarden(){
+ if(glReady||typeof THREE==="undefined")return;
+ try{
+  renderer=new THREE.WebGLRenderer({canvas:$("#gl"),antialias:true});
+ }catch(e){$("#glFail").style.display="flex";return}
+ glReady=true;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ scene=new THREE.Scene();
+ scene.background=canvasTex(16,256,(g,w,h)=>{
+  const gr=g.createLinearGradient(0,0,0,h);
+  gr.addColorStop(0,"#cfe4f2");gr.addColorStop(.42,"#fdeeda");gr.addColorStop(.72,"#f9dfd2");gr.addColorStop(1,"#f3d9ce");
+  g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ scene.fog=new THREE.Fog(0xf6e0d0,20,80);
+ camera=new THREE.PerspectiveCamera(62,1,.1,220);
+ scene.add(new THREE.HemisphereLight(0xfff4e0,0x7d9a72,1.05));
+ const sun=new THREE.DirectionalLight(0xffe8c4,1.5);sun.position.set(6,12,4);scene.add(sun);
+ const loader=new THREE.TextureLoader();
+ const photoTex=src=>{const t=loader.load(src);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+ const lam=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{}));
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ // 草地
+ const grassTex=canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle="#7fae6d";g.fillRect(0,0,w,h);
+  for(let i=0;i<5200;i++){g.fillStyle=["#6f9f5e","#8fbc7a","#a5c98c","#5f9153"][i%4];
+   g.fillRect(Math.random()*w,Math.random()*h,2,4)}
+  for(let i=0;i<130;i++){g.fillStyle=["#fff6e8","#f6c9d4","#f9e29a"][i%3];
+   g.beginPath();g.arc(Math.random()*w,Math.random()*h,1.6,0,7);g.fill()}
+ },26,52);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(95,180),
+  new THREE.MeshLambertMaterial({map:grassTex}));
+ ground.rotation.x=-Math.PI/2;ground.position.set(0,0,-52);scene.add(ground);
+ // 石板小路（主体）
+ const pathTex=canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle="#8a7a68";g.fillRect(0,0,w,h);
+  for(let i=0;i<2600;i++){g.fillStyle=["#7d6e5d","#97876f","#a5947c"][i%3];
+   g.fillRect(Math.random()*w,Math.random()*h,2.4,2.4)}
+  const rows=4;
+  for(let r=0;r<rows;r++)for(let cix=0;cix<2;cix++){
+   const x=10+cix*124+(r%2?14:-6),y=8+r*64,sw=112,sh=50;
+   g.fillStyle=["#e6dcc9","#ded0ba","#ece2d2","#e2d4c0"][(r+cix)%4];
+   g.beginPath();g.roundRect(x,y,sw,sh,17);g.fill();
+   g.strokeStyle="rgba(140,120,100,.55)";g.lineWidth=3;g.stroke();
+   for(let i=0;i<70;i++){g.fillStyle="rgba(160,140,115,.35)";
+    g.fillRect(x+Math.random()*sw,y+Math.random()*sh,2,2)}
+  }
+ },1,44);
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(3.4,180),
+  new THREE.MeshLambertMaterial({map:pathTex}));
+ path.rotation.x=-Math.PI/2;path.position.set(0,.02,-52);scene.add(path);
+ // 路缘石
+ const edgeGeo=new THREE.SphereGeometry(.17,7,6);
+ const edgeMat=lam(0xcfc2ae);
+ const edges=new THREE.InstancedMesh(edgeGeo,edgeMat,320);
+ const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+ let ei=0;
+ for(let z=8;z>-112&&ei<318;z-=1.12)for(const sx of[-1.86,1.86]){
+  e.set(0,Math.random()*3,0);q.setFromEuler(e);
+  v.set(sx+rnd(-.05,.05),.07,z+rnd(-.14,.14));sc.set(rnd(.8,1.25),.62,rnd(.8,1.2));
+  m4.compose(v,q,sc);edges.setMatrixAt(ei++,m4)}
+ edges.count=ei;scene.add(edges);
+ // 假阴影
+ const blobTex=canvasTex(128,128,(g,w,h)=>{
+  const gr=g.createRadialGradient(64,64,4,64,64,62);
+  gr.addColorStop(0,"rgba(60,70,50,.42)");gr.addColorStop(1,"rgba(60,70,50,0)");
+  g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ const blob=(x,z,sx,sz)=>{
+  const b=new THREE.Mesh(new THREE.PlaneGeometry(sx,sz),
+   new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false}));
+  b.rotation.x=-Math.PI/2;b.position.set(x,.035,z);scene.add(b)};
+ // 花丛纹理（画的花簇）
+ const flowerTex=canvasTex(128,128,(g)=>{
+  g.strokeStyle="#5d8a52";g.lineWidth=4;
+  for(let i=0;i<9;i++){const x=18+i*12;g.beginPath();g.moveTo(x,128);
+   g.quadraticCurveTo(x+rnd(-8,8),84,x+rnd(-12,12),rnd(38,66));g.stroke()}
+  const cols=["#f2a7bb","#fff3e2","#c9a8e0","#f7cf7d","#ee8fa8","#ffffff"];
+  for(let i=0;i<26;i++){const x=rnd(10,118),y=rnd(14,74),r=rnd(6,11),col=cols[i%6];
+   g.fillStyle=col;
+   for(let p=0;p<5;p++){const a=p/5*6.283;
+    g.beginPath();g.ellipse(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.58,r*.4,a,0,7);g.fill()}
+   g.fillStyle="#f2b84b";g.beginPath();g.arc(x,y,r*.34,0,7);g.fill()}
+  for(let i=0;i<16;i++){g.fillStyle="#6f9f5e";g.beginPath();
+   g.ellipse(rnd(8,120),rnd(66,116),9,4,rnd(0,3),0,7);g.fill()}
+ });
+ // 路两侧花坛 + 花簇（实例化双面片）
+ for(const sx of[-1,1]){
+  const bed=new THREE.Mesh(new THREE.PlaneGeometry(1.7,180),lam(0x6e5747));
+  bed.rotation.x=-Math.PI/2;bed.position.set(sx*2.85,.03,-52);scene.add(bed);
+ }
+ const flowerGeo=new THREE.PlaneGeometry(.95,.95);
+ const flowerMat=new THREE.MeshLambertMaterial({map:flowerTex,alphaTest:.28,side:THREE.DoubleSide});
+ const FN=560,flowers=new THREE.InstancedMesh(flowerGeo,flowerMat,FN*2);
+ let fi=0;
+ for(let i=0;i<FN;i++){
+  const sx=i%2?1:-1,z=rnd(6,-110),x=sx*rnd(2.25,3.55),s=rnd(.65,1.3),y=.42*s;
+  for(const ry of[rnd(-.5,.5),Math.PI/2+rnd(-.5,.5)]){
+   e.set(0,ry,0);q.setFromEuler(e);v.set(x,y,z);sc.set(s,s,s);
+   m4.compose(v,q,sc);flowers.setMatrixAt(fi++,m4)}
+ }
+ scene.add(flowers);
+ // 绿篱
+ const hedgeMats=[lam(0x4f7d4a),lam(0x5c8a52),lam(0x477244)];
+ for(let z=4;z>-112;z-=3.6)for(const sx of[-1,1]){
+  const r=rnd(1.15,1.65);
+  const hd=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),hedgeMats[Math.floor(Math.random()*3)]);
+  hd.scale.set(1,.78,1.25);hd.position.set(sx*rnd(4.7,5.4),r*.62,z+rnd(-.7,.7));
+  scene.add(hd);blob(hd.position.x,hd.position.z,r*2.5,r*3);
+ }
+ // 树
+ const trunkMat=lam(0x7a5c44),canopyMats=[lam(0x5d8f57),lam(0x6da065),lam(0x86b06f),lam(0xe8b7c6)];
+ for(let i=0;i<20;i++){
+  const sx=i%2?1:-1,z=2-i*5.9+rnd(-1.4,1.4),x=sx*rnd(7.2,9.6),th=rnd(2.6,3.6);
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.17,.26,th,7),trunkMat);
+  trunk.position.set(x,th/2,z);scene.add(trunk);
+  const pink=i%5===4;
+  for(let k=0;k<3;k++){
+   const r=rnd(1.25,1.9);
+   const cp=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),
+    pink?canopyMats[3]:canopyMats[k%3]);
+   cp.position.set(x+rnd(-.9,.9),th+r*.72+k*.55,z+rnd(-.7,.7));scene.add(cp)}
+  blob(x,z,4.6,4.6);
+ }
+ // 百合照片柔边背景层（远景，不抢路）
+ const softAlpha=canvasTex(128,128,(g,w,h)=>{
+  const gr=g.createRadialGradient(64,64,10,64,64,63);
+  gr.addColorStop(0,"#fff");gr.addColorStop(.72,"#bbb");gr.addColorStop(1,"#000");
+  g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ const backImgs=["img/flower1.jpg","img/flower3.jpg","img/flower4.jpg","img/flower5.jpg"];
+ for(let i=0;i<12;i++){
+  const sx=i%2?1:-1;
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(10,6.4),
+   new THREE.MeshBasicMaterial({map:photoTex(backImgs[i%4]),alphaMap:softAlpha,
+    transparent:true,opacity:.8,depthWrite:false}));
+  p.position.set(sx*11.5,3.1,2-i*10.5);p.rotation.y=-sx*.62;scene.add(p);
+ }
+ // 拱门花架
+ const archMat=lam(0xf3ead8),vineMat=lam(0x5c8a52);
+ const dotMats=[lam(0xf2a7bb),lam(0xfff3e2),lam(0xc9a8e0)];
+ function arch(z,big){
+  const R=big?2.9:2.35,H=big?4.1:3.45,g=new THREE.Group();
+  for(const sx of[-1,1]){
+   const post=new THREE.Mesh(new THREE.CylinderGeometry(.11,.13,H,8),archMat);
+   post.position.set(sx*R,H/2,0);g.add(post);blob(sx*R,z,.9,.9)}
+  const top=new THREE.Mesh(new THREE.TorusGeometry(R,.1,8,28,Math.PI),archMat);
+  top.position.y=H;g.add(top);
+  for(let i=0;i<=22;i++){
+   const a=i/22*Math.PI,x=Math.cos(a)*R,y=H+Math.sin(a)*R;
+   const leaf=new THREE.Mesh(new THREE.SphereGeometry(rnd(.17,.27),7,6),vineMat);
+   leaf.position.set(x+rnd(-.1,.1),y+rnd(-.08,.12),rnd(-.14,.14));g.add(leaf);
+   if(i%2===0){const d=new THREE.Mesh(new THREE.SphereGeometry(.1,7,6),dotMats[i%3]);
+    d.position.set(x,y+.14,.16);g.add(d)}
+  }
+  g.position.z=z;scene.add(g);
+ }
+ [-1,-23,-45,-67,-89].forEach(z=>arch(z,false));
+ arch(-108.5,true);
+ // 尽头光晕
+ const glowTex=canvasTex(128,128,(g)=>{
+  const gr=g.createRadialGradient(64,64,2,64,64,63);
+  gr.addColorStop(0,"rgba(255,250,228,1)");gr.addColorStop(.45,"rgba(255,236,196,.55)");
+  gr.addColorStop(1,"rgba(255,236,196,0)");g.fillStyle=gr;g.fillRect(0,0,128,128)});
+ const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false}));
+ glow.scale.set(17,17,1);glow.position.set(0,3.6,-112);scene.add(glow);
+ // 小猫（路边）
+ const cat=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.86),
+  new THREE.MeshBasicMaterial({map:photoTex("img/cat.jpg"),alphaMap:softAlpha,transparent:true,depthWrite:false}));
+ cat.position.set(3.15,.5,-3.4);cat.rotation.y=-.5;scene.add(cat);
+ // 照片站：木桩 + 麻绳横跨小路 + 拍立得
+ const postMat=lam(0x8a6a4e),ropeMat=lam(0xa9835f),clipMat=lam(0xd9b078);
+ const backMat=new THREE.MeshLambertMaterial({color:0xfffdf6});
+ for(let i=0;i<13;i++){
+  const z=PHOTO_Z0-i*PHOTO_GAP,side=i%2?1:-1;
+  for(const sx of[-1,1]){
+   const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,3.15,7),postMat);
+   post.position.set(sx*2.18,1.57,z);scene.add(post);
+   const ball=new THREE.Mesh(new THREE.SphereGeometry(.11,8,7),clipMat);
+   ball.position.set(sx*2.18,3.2,z);scene.add(ball);
+   blob(sx*2.18,z,.65,.65);
+  }
+  const curve=new THREE.QuadraticBezierCurve3(
+   new THREE.Vector3(-2.18,3.12,z),new THREE.Vector3(0,2.52,z),new THREE.Vector3(2.18,3.12,z));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,20,.024,5),ropeMat));
+  const hx=side*1.28,t=(hx+2.18)/4.36,hy=curve.getPoint(t).y;
+  const pivot=new THREE.Group();pivot.position.set(hx,hy,z);
+  const clip=new THREE.Mesh(new THREE.BoxGeometry(.11,.24,.06),clipMat);
+  clip.position.y=-.08;pivot.add(clip);
+  const card=new THREE.Group();card.position.y=-.98;
+  const backing=new THREE.Mesh(new THREE.PlaneGeometry(1.26,1.66),backMat);
+  card.add(backing);
+  const ph=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.38),
+   new THREE.MeshBasicMaterial({map:photoTex("img/pan"+(i+1)+".jpg")}));
+  ph.position.set(0,.085,.012);card.add(ph);
+  const backing2=backing.clone();backing2.rotation.y=Math.PI;backing2.position.z=-.012;card.add(backing2);
+  pivot.add(card);
+  pivot.rotation.y=-side*.34;
+  pivot.userData={side,phase:i*1.37};
+  scene.add(pivot);photoPivots.push(pivot);
+ }
+ // 花瓣粒子
+ const PN=240;petalPos=new Float32Array(PN*3);
+ for(let i=0;i<PN;i++){petalPos[i*3]=rnd(-6,6);petalPos[i*3+1]=rnd(.2,5.5);petalPos[i*3+2]=rnd(8,-110)}
+ petalGeo=new THREE.BufferGeometry();
+ petalGeo.setAttribute("position",new THREE.BufferAttribute(petalPos,3));
+ const petalTex=canvasTex(64,64,(g)=>{
+  g.fillStyle="rgba(248,196,212,.95)";g.beginPath();
+  g.moveTo(32,4);g.quadraticCurveTo(56,26,32,60);g.quadraticCurveTo(8,26,32,4);g.fill()});
+ scene.add(new THREE.Points(petalGeo,new THREE.PointsMaterial({
+  map:petalTex,size:.17,transparent:true,opacity:.9,depthWrite:false})));
+ resizeGL();
+}
+function resizeGL(){
+ if(!glReady)return;
+ const w=innerWidth,h=innerHeight;
+ renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+}
+addEventListener("resize",resizeGL);
+setTimeout(initGarden,600);
 $("#enterBtn").addEventListener("click",()=>{
  $("#stageLetter").classList.add("hidden");
+ initGarden();resizeGL();
  garden.classList.add("on");gardenOn=true;
- dotsEl.hidden=false;$("#walkHint").hidden=false;
- garden.scrollTop=0;
+ dotsEl.hidden=false;counterEl.hidden=false;walkHint.hidden=false;
+ garden.scrollTop=0;targetP=0;curP=0;
 });
 $("#againBtn").addEventListener("click",()=>garden.scrollTo({top:0,behavior:"smooth"}));
-const gFar=$("#gFar"),gMid=$("#gMid"),gFore=$("#gFore"),gArchWrap=$("#gArchWrap"),
- gPath=$("#gPath"),gTitle=$("#gTitle"),ending=$("#ending"),walkHint=$("#walkHint");
-let lastStep=-1;
-function renderGarden(){
+garden.addEventListener("scroll",()=>{
  const max=garden.scrollHeight-garden.clientHeight;
- const prog=max>0?garden.scrollTop/max:0;
- const step=prog*14.2;
- gFar.style.transform=`translate3d(${px*-16}px,${py*-8-prog*26}px,0) scale(${1.04+prog*.05})`;
- gMid.style.transform=`translate3d(${px*-34}px,${py*-16-prog*54}px,0) scale(${1.06+prog*.1})`;
- gFore.style.transform=`translate3d(${px*-64}px,${py*-26+prog*36}px,0) scale(${1.05+prog*.13})`;
- gArchWrap.style.transform=`translate3d(${px*-10}px,${py*-6}px,0) scale(${.92+prog*.34})`;
- gPath.style.backgroundPosition=`0 ${(prog*2600).toFixed(0)}px,0 0,0 0`;
- gTitle.style.opacity=Math.max(0,1-prog*9);
- gTitle.style.transform=`translateY(${-prog*90}px)`;
- walkHint.style.opacity=prog>.015?"0":"1";
- const cur=Math.max(0,Math.min(12,Math.round(step)));
- if(cur!==lastStep){lastStep=cur;dots.forEach((d,i)=>d.classList.toggle("on",i===cur))}
- units.forEach((u,i)=>{
-  const d=i-step;
-  if(d>3.4||d<-1.35){u.style.display="none";return}
-  u.style.display="block";
-  const side=i%2?1:-1;
-  const z=-Math.max(0,d)*430+(d<0?-d*260:0);
-  const x=side*(d>0?Math.min(d,1.6)*13:Math.min(-d,1)*46);
-  const y=d>0?d*-4.5:-d*9;
-  const sc=d>0?1/(1+d*.55):1+(-d)*.55;
-  const op=d>2.6?Math.max(0,1-(d-2.6)*1.6):(d<-0.55?Math.max(0,1-(-d-.55)*1.5):1);
-  const blur=d>1.15?Math.min(5,(d-1.15)*3.2):0;
-  u.style.opacity=op;
-  u.style.filter=blur?`blur(${blur.toFixed(1)}px) brightness(1.05)`:"none";
-  u.style.transform=`translate(-50%,-50%) translate3d(${x+px*-22}vw,${y+py*-12}vh,${z}px) rotateY(${side*-13*(d>0?Math.min(d,1):1)+px*7}deg) scale(${sc})`;
-  u.style.zIndex=String(40-Math.round(Math.abs(d)*8));
- });
- const e=Math.max(0,Math.min(1,(step-12.55)/1.1));
+ targetP=max>0?garden.scrollTop/max:0;
+},{passive:true});
+function renderGarden(t){
+ if(!glReady){if(typeof THREE==="undefined")$("#glFail").style.display="flex";return}
+ curP+=(targetP-curP)*.075;
+ if(Math.abs(targetP-curP)<.00004)curP=targetP;
+ const camZ=CAM_START+(CAM_END-CAM_START)*curP;
+ const dist=CAM_START-camZ;
+ camera.position.set(px*.75,1.78+Math.sin(dist*1.9)*.045-py*.25,camZ);
+ camera.lookAt(px*1.6,1.52-py*1.1,camZ-11);
+ const time=t*.001;
+ for(const pv of photoPivots){
+  pv.rotation.z=Math.sin(time*1.15+pv.userData.phase)*.045;
+  pv.rotation.y=-pv.userData.side*.34+Math.sin(time*.8+pv.userData.phase)*.07+px*.18;
+ }
+ const pos=petalGeo.attributes.position.array;
+ for(let i=0;i<pos.length;i+=3){
+  pos[i+1]-=.0065;pos[i]+=Math.sin(time*1.6+i)*.0035;
+  if(pos[i+1]<.05){pos[i+1]=rndTop();pos[i+2]=camZ-Math.random()*46+6;pos[i]=(Math.random()-.5)*11}
+ }
+ petalGeo.attributes.position.needsUpdate=true;
+ renderer.render(scene,camera);
+ gTitle.style.opacity=Math.max(0,1-curP*11);
+ walkHint.style.opacity=targetP>.012?"0":"1";
+ const passed=Math.round((CAM_START-camZ-15)/PHOTO_GAP);
+ const cur=Math.max(0,Math.min(12,passed));
+ if(cur!==lastStep){lastStep=cur;counterEl.textContent=(cur+1)+" / 13";
+  dots.forEach((d,i)=>d.classList.toggle("on",i===cur))}
+ const e=Math.max(0,Math.min(1,(curP-.925)/.06));
  ending.style.opacity=e;
  ending.style.pointerEvents=e>.6?"auto":"none";
  ending.style.transform=`translateY(${(1-e)*36}px) scale(${.94+e*.06})`;
 }
+function rndTop(){return 3.6+Math.random()*2.2}
 requestAnimationFrame(tiltLoop);
 </script>
 </body>
