@@ -164,6 +164,38 @@ body{
 .bokeh{position:absolute;border-radius:50%;pointer-events:none;filter:blur(6px);
  background:radial-gradient(circle,rgba(255,255,255,.85),transparent 70%);animation:floaty 9s ease-in-out infinite alternate}
 @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-26px)}}
+
+/* ---------- step-by-step walk ---------- */
+#garden{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+#garden::-webkit-scrollbar{display:none}
+.walk{position:relative;height:820vh;width:100%;flex:none}
+.scene{position:sticky;top:0;height:100dvh;overflow:hidden}
+.bank{transition:opacity 1.2s ease}
+.bank.dim{opacity:0!important}
+.step{position:absolute;left:50%;top:55%;width:min(60vw,290px);z-index:5;will-change:transform,opacity;pointer-events:none}
+.step .rope{position:absolute;left:-55%;right:-55%;top:-30px;height:44px;pointer-events:none}
+.step .rope svg{width:100%;height:100%;overflow:visible}
+.step .card{position:relative;padding:5.5% 5.5% 19%;background:#fffdf8;border-radius:3px;
+ box-shadow:0 26px 44px rgba(110,75,85,.34),0 5px 12px rgba(110,75,85,.18);
+ transform-origin:50% -16px;animation:sway var(--t,6s) ease-in-out infinite alternate}
+.step .card img{width:100%;aspect-ratio:.82;object-fit:cover;display:block;border-radius:2px}
+.step .card::before{content:"";position:absolute;left:50%;top:-14px;width:15px;height:27px;transform:translateX(-50%) rotate(-3deg);z-index:2;
+ border-radius:3px;background:linear-gradient(90deg,#c9a06b,#e2c491 45%,#b98d58);
+ box-shadow:0 3px 6px rgba(110,80,50,.35),inset 0 0 0 1px rgba(120,85,45,.35)}
+.step .num{position:absolute;left:0;right:0;bottom:4.5%;text-align:center;font-size:15px;letter-spacing:.3em;text-indent:.3em;color:#b09484;font-style:italic}
+.walk-hint{position:absolute;left:0;right:0;bottom:max(4vh,env(safe-area-inset-bottom));z-index:8;text-align:center;
+ font-size:13px;letter-spacing:.42em;text-indent:.42em;color:#96657a;text-shadow:0 1px 14px rgba(255,255,255,.95);
+ animation:breathe 2.8s ease-in-out infinite;transition:opacity .6s ease;pointer-events:none}
+.dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.dots i{width:5px;height:5px;border-radius:50%;background:rgba(150,101,122,.32);transition:all .45s ease}
+.dots i.on{background:#d98aa3;transform:scale(1.9);box-shadow:0 0 10px rgba(217,138,163,.8)}
+.finale{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ opacity:0;pointer-events:none;text-align:center;padding:0 8vw}
+.finale .script{font-size:clamp(46px,13vw,72px);color:#96657a;text-shadow:0 2px 30px rgba(255,255,255,.95)}
+.finale p{margin-top:14px;font-size:14px;letter-spacing:.34em;text-indent:.34em;color:#a68d80;font-style:italic}
+.finale button{margin-top:34px;padding:13px 38px;border:1px solid rgba(217,138,163,.65);border-radius:999px;
+ background:rgba(255,253,248,.88);color:#a96f84;font-family:inherit;font-size:15px;letter-spacing:.3em;text-indent:.3em;cursor:pointer;
+ box-shadow:0 14px 30px rgba(201,130,155,.28)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -201,46 +233,35 @@ body{
   </div>
 </section>
 
-<!-- Stage 3 : garden -->
+<!-- Stage 3 : garden, step by step -->
 <section class="stage hidden" id="garden">
-  <div class="sky"></div><div class="sun"></div><div class="arch"></div>
-  <img class="bank back l" src="img/flower5.jpg" alt="">
-  <img class="bank back r" src="img/flower4.jpg" alt="">
-  <div class="path-wrap"><div class="path"></div></div>
-  <div class="grass l"></div><div class="grass r"></div>
-  <img class="bank l" src="img/flower1.jpg" alt="">
-  <img class="bank r" src="img/flower3.jpg" alt="">
-  <div class="rays"></div>
-
-  <svg class="rope-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="0.18"/>
-      </filter>
-    </defs>
-    <!-- three twines receding into the garden -->
-    <path d="M-2 30 Q 50 40 102 28" fill="none" stroke="#b08a5e" stroke-width="0.55" filter="url(#soft)"/>
-    <path d="M-2 30 Q 50 40 102 28" fill="none" stroke="#d9b98a" stroke-width="0.22" stroke-dasharray="1.2 0.7"/>
-    <path d="M6 52 Q 50 63 94 50" fill="none" stroke="#a67f55" stroke-width="0.7" filter="url(#soft)"/>
-    <path d="M6 52 Q 50 63 94 50" fill="none" stroke="#e2c491" stroke-width="0.28" stroke-dasharray="1.4 0.8"/>
-    <path d="M-4 76 Q 50 90 104 74" fill="none" stroke="#9a744c" stroke-width="0.9" filter="url(#soft)"/>
-    <path d="M-4 76 Q 50 90 104 74" fill="none" stroke="#e8cd9e" stroke-width="0.36" stroke-dasharray="1.8 1"/>
-  </svg>
-
-  <!-- far / mid / near polaroids on the twines -->
-  <figure class="polaroid" style="--w:min(34vw,168px);--r:-3deg;--t:5.2s;left:31%;top:29.5%">
-    <img src="img/pan1.jpg" alt="Pan">
-  </figure>
-  <figure class="polaroid" style="--w:min(42vw,208px);--r:2.6deg;--t:6s;right:8%;top:50%">
-    <img src="img/pan2.jpg" alt="Pan">
-  </figure>
-  <figure class="polaroid" style="--w:min(50vw,248px);--r:-2deg;--t:6.8s;left:6%;top:66%">
-    <img src="img/pan3.jpg" alt="Pan">
-  </figure>
-
-  <img class="cat" src="img/cat.jpg" alt="">
-  <div class="garden-title script">Pan&rsquo;s Garden</div>
-  <div class="vignette"></div>
+ <div class="walk" id="walk">
+  <div class="scene" id="scene">
+    <div class="sky"></div><div class="sun"></div><div class="arch" id="arch"></div>
+    <img class="bank back l" data-bank="0" src="img/flower5.jpg" alt="">
+    <img class="bank back r" data-bank="0" src="img/flower4.jpg" alt="">
+    <img class="bank back l dim" data-bank="1" src="img/flower1.jpg" alt="">
+    <img class="bank back r dim" data-bank="1" src="img/flower3.jpg" alt="">
+    <div class="path-wrap"><div class="path" id="path"></div></div>
+    <div class="grass l"></div><div class="grass r"></div>
+    <img class="bank l" data-bank="0" src="img/flower1.jpg" alt="">
+    <img class="bank r" data-bank="0" src="img/flower3.jpg" alt="">
+    <img class="bank l dim" data-bank="1" src="img/flower5.jpg" alt="">
+    <img class="bank r dim" data-bank="1" src="img/flower4.jpg" alt="">
+    <div class="rays"></div>
+    <div id="steps"></div>
+    <div class="finale" id="finale">
+      <div class="script">To my friend Pan</div>
+      <p>every step, a little garden</p>
+      <button type="button" id="againBtn">再 走 一 遍</button>
+    </div>
+    <img class="cat" src="img/cat.jpg" alt="">
+    <div class="garden-title script" id="gardenTitle">Pan&rsquo;s Garden</div>
+    <div class="dots" id="dots"></div>
+    <div class="walk-hint" id="walkHint">向 下 滑 ， 慢 慢 走</div>
+    <div class="vignette"></div>
+  </div>
+ </div>
 </section>
 
 <div class="grain"></div>
@@ -269,19 +290,6 @@ body{
     p.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
     document.body.appendChild(p);
   }
-  // bokeh in garden
-  for (var j = 0; j < 9; j++) {
-    var b = document.createElement('div');
-    b.className = 'bokeh';
-    var bs = 26 + Math.random() * 70;
-    b.style.width = bs + 'px'; b.style.height = bs + 'px';
-    b.style.left = (Math.random() * 92) + '%';
-    b.style.top = (Math.random() * 80) + '%';
-    b.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
-    b.style.animationDelay = (-Math.random() * 8) + 's';
-    garden.appendChild(b);
-  }
-
   document.getElementById('envWrap').addEventListener('click', function(){
     if (state !== 0) return;
     state = 1;
@@ -304,25 +312,113 @@ body{
     state = 2;
     stageLetter.classList.add('hidden');
     garden.classList.remove('hidden');
+    window.__startWalk();
   });
 
-  // gentle parallax in the garden
-  var layers = garden.querySelectorAll('.bank,.arch,.path-wrap,.polaroid,.cat,.garden-title');
-  function parallax(x, y){
-    if (state !== 2) return;
-    layers.forEach(function(el, idx){
-      var depth = 3 + idx * 1.6;
-      el.style.translate = (x * depth) + 'px ' + (y * depth * 0.6) + 'px';
-    });
+  // ---- step-by-step garden walk ----
+  var PHOTOS = 13;
+  var stepsEl = document.getElementById('steps');
+  var dotsEl = document.getElementById('dots');
+  var walkHint = document.getElementById('walkHint');
+  var finale = document.getElementById('finale');
+  var gardenTitle = document.getElementById('gardenTitle');
+  var pathEl = document.getElementById('path');
+  var archEl = document.getElementById('arch');
+  var banks = garden.querySelectorAll('[data-bank]');
+  var ropeSvg = '<svg viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">'
+    + '<path d="M0 1 Q 50 15 100 1" fill="none" stroke="#a67f55" stroke-width="1.1"/>'
+    + '<path d="M0 1 Q 50 15 100 1" fill="none" stroke="#e2c491" stroke-width="0.45" stroke-dasharray="2.4 1.4"/></svg>';
+  var figs = [], dots = [];
+  for (var k = 0; k < PHOTOS; k++) {
+    var fig = document.createElement('figure');
+    fig.className = 'step';
+    fig.style.setProperty('--t', (5.2 + (k % 5) * 0.45) + 's');
+    fig.style.setProperty('--r', ((k % 2 ? 1 : -1) * (1.6 + (k % 3) * 0.7)) + 'deg');
+    fig.innerHTML = '<div class="rope">' + ropeSvg + '</div>'
+      + '<div class="card"><img src="img/pan' + (k + 1) + '.jpg" alt="Pan" decoding="async"'
+      + (k > 2 ? ' loading="lazy"' : '') + '>'
+      + '<div class="num">' + (k + 1) + ' / ' + PHOTOS + '</div></div>';
+    stepsEl.appendChild(fig);
+    figs.push(fig);
+    var d = document.createElement('i');
+    dotsEl.appendChild(d);
+    dots.push(d);
   }
-  window.addEventListener('pointermove', function(e){
-    parallax(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
+  // bokeh
+  for (var j = 0; j < 9; j++) {
+    var b = document.createElement('div');
+    b.className = 'bokeh';
+    var bs = 26 + Math.random() * 70;
+    b.style.width = bs + 'px'; b.style.height = bs + 'px';
+    b.style.left = (Math.random() * 92) + '%';
+    b.style.top = (Math.random() * 80) + '%';
+    b.style.opacity = (0.25 + Math.random() * 0.45).toFixed(2);
+    b.style.animationDelay = (-Math.random() * 8) + 's';
+    document.getElementById('scene').appendChild(b);
+  }
+
+  var targetS = 0, curS = 0, rafOn = false, lastBank = -1, lastDot = -1;
+  function readScroll() {
+    var max = garden.scrollHeight - garden.clientHeight;
+    var p = max > 0 ? garden.scrollTop / max : 0;
+    targetS = p * (PHOTOS + 0.9); // 0 .. 13.9, finale after last photo
+    walkHint.style.opacity = garden.scrollTop > 40 ? '0' : '1';
+  }
+  function render() {
+    curS += (targetS - curS) * 0.085;
+    if (Math.abs(targetS - curS) < 0.0004) curS = targetS;
+    var s = curS;
+    for (var i = 0; i < PHOTOS; i++) {
+      var t = s - i;                 // <0 ahead (far), 0 centre, >0 passed
+      var fig = figs[i];
+      if (t < -2.3 || t > 1.25) { if (fig.style.display !== 'none') fig.style.display = 'none'; continue; }
+      if (fig.style.display === 'none') fig.style.display = '';
+      var side = i % 2 ? 1 : -1;
+      var scale, x, y, op;
+      if (t <= 0) {
+        scale = Math.exp(t * 0.82);
+        x = side * 11 * Math.max(0, 1 + t * 0.55);
+        y = t * 17;
+        op = t < -1.7 ? Math.max(0, (t + 2.3) / 0.6) : 1;
+      } else {
+        scale = 1 + t * 1.45;
+        x = side * (11 + t * 42);
+        y = t * 15;
+        op = t > 0.55 ? Math.max(0, 1 - (t - 0.55) / 0.55) : 1;
+      }
+      fig.style.zIndex = String(20 - Math.round(Math.abs(t) * 6));
+      fig.style.opacity = op.toFixed(3);
+      fig.style.transform = 'translate(-50%,-50%) translate(' + x.toFixed(2) + 'vw,' + y.toFixed(2) + 'vh) scale(' + scale.toFixed(3) + ')';
+      fig.style.filter = t < -0.9 ? 'blur(' + Math.min(3, (-t - 0.9) * 2.2).toFixed(2) + 'px) brightness(1.08)' : '';
+    }
+    // walking feel: path stones flow, arch breathes closer, title fades
+    pathEl.style.backgroundPosition = '0 ' + (s * 150).toFixed(1) + 'px, 0 0, 0 0';
+    archEl.style.transform = 'translateX(-50%) scale(' + (1 + Math.min(s, PHOTOS) * 0.012).toFixed(3) + ')';
+    gardenTitle.style.opacity = String(Math.max(0, 1 - s * 1.6));
+    // flower banks alternate every step: one step, one scene
+    var bankIdx = Math.floor(Math.max(0, Math.min(PHOTOS - 1, s))) % 2;
+    if (bankIdx !== lastBank) {
+      lastBank = bankIdx;
+      banks.forEach(function(el){ el.classList.toggle('dim', +el.dataset.bank !== bankIdx); });
+    }
+    var dotIdx = Math.round(Math.max(0, Math.min(PHOTOS - 1, s)));
+    if (dotIdx !== lastDot) {
+      lastDot = dotIdx;
+      dots.forEach(function(el, di){ el.classList.toggle('on', di === dotIdx); });
+    }
+    var fin = Math.max(0, Math.min(1, (s - (PHOTOS - 0.15)) / 0.75));
+    finale.style.opacity = fin.toFixed(3);
+    finale.style.pointerEvents = fin > 0.7 ? 'auto' : 'none';
+    if (state === 2) requestAnimationFrame(render); else rafOn = false;
+  }
+  garden.addEventListener('scroll', readScroll, { passive: true });
+  document.getElementById('againBtn').addEventListener('click', function(){
+    garden.scrollTo({ top: 0, behavior: 'smooth' });
   });
-  window.addEventListener('deviceorientation', function(e){
-    if (e.gamma == null) return;
-    parallax(Math.max(-0.5, Math.min(0.5, e.gamma / 60)),
-             Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 80)));
-  });
+  window.__startWalk = function(){
+    garden.scrollTop = 0; targetS = 0; curS = 0; readScroll();
+    if (!rafOn) { rafOn = true; requestAnimationFrame(render); }
+  };
 })();
 </script>
 </body>
